@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /pricing-request.html
+
+Sitemap: https://shreevishwakarmawoodcraft.com/sitemap.xml

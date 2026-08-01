@@ -1,0 +1,13 @@
+{
+  "name": "Shree Vishwakarma Wood Craft",
+  "short_name": "SVWC",
+  "description": "Handcrafted wooden handles, beading strips and furniture repair in Halvad.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FAF8F5",
+  "theme_color": "#0B1F3C",
+  "lang": "gu",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
