@@ -81,9 +81,9 @@
 
           <form class="contact-form" id="contact-form" novalidate>
             <h3 data-i18n="contact.formTitle" style="margin:0">મેસેજ મોકલો</h3>
-            <div class="field"><label data-i18n="lead.name">નામ</label><input name="name" autocomplete="name" required></div>
-            <div class="field"><label data-i18n="lead.phone">ફોન / વોટ્સએપ નંબર</label><input name="phone" type="tel" autocomplete="tel" required></div>
-            <div class="field"><label data-i18n="contact.fMessage">તમારો સંદેશ</label><textarea name="message" required></textarea></div>
+            <div class="field"><label for="cf-name" data-i18n="lead.name">નામ</label><input id="cf-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="cf-phone" data-i18n="lead.phone">ફોન / વોટ્સએપ નંબર</label><input id="cf-phone" name="phone" type="tel" autocomplete="tel" required></div>
+            <div class="field"><label for="cf-message" data-i18n="contact.fMessage">તમારો સંદેશ</label><textarea id="cf-message" name="message" required></textarea></div>
             <button class="btn btn-primary" type="submit"><i class="ri-whatsapp-line"></i><span data-i18n="contact.send">વોટ્સએપ પર મોકલો</span></button>
           </form>
         </div>
