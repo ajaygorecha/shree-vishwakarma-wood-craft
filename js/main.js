@@ -1,2 +1,4 @@
-// main.js — global UI wiring (expanded in later tasks)
-console.log("[SVWC] main.js loaded");
+// main.js — global UI wiring
+import { initLanguage } from "./i18n.js";
+
+document.addEventListener("DOMContentLoaded", initLanguage);
