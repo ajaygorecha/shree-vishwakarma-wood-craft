@@ -117,7 +117,24 @@ export const strings = {
     "calc.enquiryNote":"આ પ્રોડક્ટ માટે ભાવ પૂછપરછ પર છે — વોટ્સએપ પર પૂછો.",
     "calc.approxNote":"આ ફક્ત અંદાજ છે; આખરી ભાવ વોટ્સએપ પર કન્ફર્મ થશે.",
     "pr.eyebrow":"ભાવ પૂછો", "pr.title":"ભાવની પૂછપરછ",
-    "pr.sub":"પ્રોડક્ટ પસંદ કરો, વિગત ભરો અને તરત અંદાજિત ભાવ મેળવો."
+    "pr.sub":"પ્રોડક્ટ પસંદ કરો, વિગત ભરો અને તરત અંદાજિત ભાવ મેળવો.",
+
+    // furniture repair page
+    "repair.eyebrow":"સેવા", "repair.title":"ફર્નિચર રિપેર અને લાકડાકામ સેવા",
+    "repair.sub":"તૂટેલું ફર્નિચર, ઢીલા સાંધા કે નવું કસ્ટમ કામ — હળવદ + 50 કિમીમાં ઓનસાઇટ સેવા.",
+    "repair.servicesTitle":"અમારી સેવાઓ",
+    "repair.s1t":"ફર્નિચર રિપેર", "repair.s1d":"તૂટેલા સાંધા, દરવાજા અને ડ્રોઅરની મરામત.",
+    "repair.s2t":"વૂડન ફર્નિચર મેન્ટેનન્સ", "repair.s2d":"પોલિશ, ટચ-અપ અને લાંબા આયુષ્ય માટે સંભાળ.",
+    "repair.s3t":"કસ્ટમ વૂડ ટર્નિંગ", "repair.s3d":"તમારી ડિઝાઇન પ્રમાણે લાકડાના પાર્ટ્સ.",
+    "repair.s4t":"ડોર હેન્ડલ મેન્યુફેક્ચરિંગ", "repair.s4d":"ઓર્ડર પ્રમાણે લાકડાના હેન્ડલ બનાવીએ.",
+    "repair.s5t":"કારપેન્ટર સપોર્ટ પ્રોડક્ટ્સ", "repair.s5d":"સુથારો માટે પટ્ટી, હેન્ડલ અને ટૂલ્સ.",
+    "repair.s6t":"ઓનસાઇટ સેવા", "repair.s6d":"હળવદ + 50 કિમીમાં તમારા ઘરે કે દુકાને.",
+    "repair.galleryEyebrow":"પહેલાં / પછી", "repair.galleryTitle":"અમારું કામ",
+    "repair.gallerySub":"સ્લાઇડરને ખસેડીને ફરક જુઓ.",
+    "repair.before":"પહેલાં", "repair.after":"પછી",
+    "repair.ctaTitle":"તમારું ફર્નિચર રિપેર કરાવો",
+    "repair.ctaSub":"આજે જ વોટ્સએપ પર ફોટો મોકલો — અમે અંદાજ આપીશું.",
+    "crumb.repair":"ફર્નિચર રિપેર"
   },
   en: {
     "cta.whatsapp":"Chat on WhatsApp",
@@ -217,6 +234,22 @@ export const strings = {
     "calc.enquiryNote":"This product is priced on request — ask on WhatsApp.",
     "calc.approxNote":"This is an estimate only; the final price is confirmed on WhatsApp.",
     "pr.eyebrow":"Request price", "pr.title":"Price enquiry",
-    "pr.sub":"Pick a product, fill in your details and get an instant estimate."
+    "pr.sub":"Pick a product, fill in your details and get an instant estimate.",
+
+    "repair.eyebrow":"Service", "repair.title":"Furniture repair & woodwork services",
+    "repair.sub":"Broken furniture, loose joints or new custom work — on-site across Halvad + 50 km.",
+    "repair.servicesTitle":"Our services",
+    "repair.s1t":"Furniture repair", "repair.s1d":"Fixing broken joints, doors and drawers.",
+    "repair.s2t":"Wooden furniture maintenance", "repair.s2d":"Polish, touch-ups and care for longer life.",
+    "repair.s3t":"Custom wood turning", "repair.s3d":"Turned wooden parts to your design.",
+    "repair.s4t":"Door handle manufacturing", "repair.s4d":"Made-to-order wooden handles.",
+    "repair.s5t":"Carpenter support products", "repair.s5d":"Strips, handles and tools for carpenters.",
+    "repair.s6t":"On-site service", "repair.s6d":"At your home or shop, Halvad + 50 km.",
+    "repair.galleryEyebrow":"Before / after", "repair.galleryTitle":"Our work",
+    "repair.gallerySub":"Drag the slider to see the difference.",
+    "repair.before":"Before", "repair.after":"After",
+    "repair.ctaTitle":"Get your furniture repaired",
+    "repair.ctaSub":"Send a photo on WhatsApp today — we'll share an estimate.",
+    "crumb.repair":"Furniture Repair"
   }
 };

@@ -24,6 +24,15 @@ function initChrome(){
 
   // current year in footer
   document.querySelectorAll(".year").forEach(el=> el.textContent = new Date().getFullYear());
+
+  // before/after sliders
+  document.querySelectorAll(".ba").forEach(ba=>{
+    const range = ba.querySelector(".ba-range");
+    if(!range) return;
+    const set = v => ba.style.setProperty("--pos", v + "%");
+    set(range.value);
+    range.addEventListener("input", ()=> set(range.value));
+  });
 }
 
 document.addEventListener("DOMContentLoaded", ()=>{
