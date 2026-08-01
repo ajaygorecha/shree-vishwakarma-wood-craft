@@ -24,7 +24,7 @@ function chipsFor(p){
 function cardHTML(p){
   const chips = chipsFor(p);
   return `<article class="pcard" data-category="${p.category}" data-id="${p.id}">
-    <div class="pcard-media"><img src="${p.image}.png" alt="" width="1240" height="930" loading="lazy" data-i18n-attr="alt:${p.nameKey}"></div>
+    <div class="pcard-media"><img src="${p.image}.webp" alt="" width="1240" height="930" loading="lazy" data-i18n-attr="alt:${p.nameKey}"></div>
     <div class="pcard-body">
       <h3 data-i18n="${p.nameKey}"></h3>
       <p data-i18n="${p.descKey}"></p>
