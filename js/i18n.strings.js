@@ -92,7 +92,16 @@ export const strings = {
 
     // contact teaser
     "home.contactEyebrow":"સંપર્ક", "home.contactTitle":"આજે જ પૂછપરછ કરો",
-    "home.ct1t":"અમને મળો", "home.ct2t":"વોટ્સએપ / કૉલ", "home.ct3t":"કામના કલાકો"
+    "home.ct1t":"અમને મળો", "home.ct2t":"વોટ્સએપ / કૉલ", "home.ct3t":"કામના કલાકો",
+
+    // products page
+    "products.eyebrow":"કેટલોગ", "products.title":"અમારી પ્રોડક્ટ્સ",
+    "products.sub":"લાકડાના હેન્ડલ, બિડિંગ પટ્ટી, ગુરમાળા, રંધા અને કન્સ્ટ્રક્શન ટૂલ્સ — બધું જ ભાવ પૂછપરછ સાથે.",
+    "products.searchPlaceholder":"પ્રોડક્ટ શોધો…",
+    "products.filterAll":"બધું", "products.filterHandles":"હેન્ડલ",
+    "products.filterStrips":"પટ્ટી", "products.filterTools":"ટૂલ્સ",
+    "products.none":"કોઈ પ્રોડક્ટ મળી નથી.", "products.sizesLabel":"સાઇઝ ઉપલબ્ધ",
+    "crumb.home":"હોમ"
   },
   en: {
     "cta.whatsapp":"Chat on WhatsApp",
@@ -169,6 +178,14 @@ export const strings = {
     "home.a5":"Message us on WhatsApp or fill the 'Request Price' form — we'll respond quickly.",
 
     "home.contactEyebrow":"Get in touch", "home.contactTitle":"Enquire today",
-    "home.ct1t":"Visit us", "home.ct2t":"WhatsApp / Call", "home.ct3t":"Working hours"
+    "home.ct1t":"Visit us", "home.ct2t":"WhatsApp / Call", "home.ct3t":"Working hours",
+
+    "products.eyebrow":"Catalogue", "products.title":"Our Products",
+    "products.sub":"Wooden handles, beading strips, gurmala, planes and construction tools — all with price on request.",
+    "products.searchPlaceholder":"Search products…",
+    "products.filterAll":"All", "products.filterHandles":"Handles",
+    "products.filterStrips":"Strips", "products.filterTools":"Tools",
+    "products.none":"No products found.", "products.sizesLabel":"sizes available",
+    "crumb.home":"Home"
   }
 };
