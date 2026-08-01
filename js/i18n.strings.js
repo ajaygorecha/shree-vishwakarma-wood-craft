@@ -1,5 +1,5 @@
 // Bilingual dictionary. Gujarati (gu) is authoritative and also written into HTML source.
-// English (en) mirrors it. Keys are grouped: nav.*, cta.*, footer.*, contact.*, home.*, prod.*, etc.
+// English (en) mirrors it. Grouped: nav.*, cta.*, footer.*, contact.*, home.*, why.*, prod.*.
 export const strings = {
   gu: {
     // used by tests — do not remove
@@ -7,60 +7,168 @@ export const strings = {
     "only.gu":"ફક્ત ગુજરાતી",
 
     // nav
-    "nav.home":"હોમ",
-    "nav.products":"પ્રોડક્ટ્સ",
-    "nav.repair":"ફર્નિચર રિપેર",
-    "nav.about":"અમારા વિશે",
-    "nav.contact":"સંપર્ક",
-    "nav.pricing":"ભાવ પૂછો",
-    "nav.privacy":"પ્રાઇવસી પોલિસી",
-    "nav.lang":"English",
+    "nav.home":"હોમ", "nav.products":"પ્રોડક્ટ્સ", "nav.repair":"ફર્નિચર રિપેર",
+    "nav.about":"અમારા વિશે", "nav.contact":"સંપર્ક", "nav.pricing":"ભાવ પૂછો",
+    "nav.privacy":"પ્રાઇવસી પોલિસી", "nav.lang":"English",
 
     // cta
-    "cta.enquiry":"પૂછપરછ કરો",
-    "cta.requestPrice":"ભાવ જાણો",
-    "cta.viewProducts":"પ્રોડક્ટ્સ જુઓ",
-    "cta.whatsappNow":"વોટ્સએપ પર પૂછો",
+    "cta.enquiry":"પૂછપરછ કરો", "cta.requestPrice":"ભાવ જાણો",
+    "cta.viewProducts":"પ્રોડક્ટ્સ જુઓ", "cta.whatsappNow":"વોટ્સએપ પર પૂછો",
 
     // footer
     "footer.tagline":"હળવદ + 50 કિમી વિસ્તારમાં હાથબનાવટની લાકડાની હસ્તકળા અને ફર્નિચર રિપેર સેવા.",
-    "footer.links":"ક્વિક લિંક્સ",
-    "footer.contactHead":"સંપર્ક",
-    "footer.serveHead":"સેવા વિસ્તાર",
+    "footer.links":"ક્વિક લિંક્સ", "footer.contactHead":"સંપર્ક", "footer.serveHead":"સેવા વિસ્તાર",
     "footer.serveArea":"હળવદ, મોરબી, માળિયા, ટંકારા, ધ્રાંગધ્રા અને આસપાસ 50 કિમી.",
-    "footer.hours":"સોમ–શનિ · 9:00–20:00",
-    "footer.indiamart":"IndiaMART પર ખરીદો",
+    "footer.hours":"સોમ–શનિ · 9:00–20:00", "footer.indiamart":"IndiaMART પર ખરીદો",
     "footer.rights":"સર્વ હક્ક સુરક્ષિત.",
 
     // contact
-    "contact.address":"1/2, નેક્સા શોરૂમ પાછળ, માળિયા હાઇવે, હળવદ – 363330"
+    "contact.address":"1/2, નેક્સા શોરૂમ પાછળ, માળિયા હાઇવે, હળવદ – 363330",
+
+    // hero
+    "home.eyebrow":"હળવદ • હાથબનાવટ",
+    "home.heroTitle":"લાકડાના હેન્ડલ, બિડિંગ પટ્ટી અને રંધા — ઇંચ સુધીની ચોકસાઈ",
+    "home.heroSub":"શ્રી વિશ્વકર્મા વુડ ક્રાફ્ટ — સુથારો અને ફર્નિચર બનાવનારાઓ માટે ભરોસાપાત્ર લાકડાની પ્રોડક્ટ્સ, અને હળવદ + 50 કિમીમાં ઓનસાઇટ ફર્નિચર રિપેર.",
+    "home.heroBadge":"10+ વર્ષનો અનુભવ",
+    "home.trust1b":"10+", "home.trust1s":"વર્ષનો અનુભવ",
+    "home.trust2b":"50 કિમી", "home.trust2s":"ઓનસાઇટ સેવા",
+    "home.trust3b":"100%", "home.trust3s":"હાથબનાવટ",
+
+    // why choose
+    "home.whyEyebrow":"શા માટે અમને પસંદ કરો", "home.whyTitle":"કારીગરી જે ટકે છે",
+    "why.f1t":"હાથબનાવટની ચોકસાઈ", "why.f1d":"દરેક હેન્ડલ અને પટ્ટી માપસર હાથે ઘડાય છે.",
+    "why.f2t":"સીઝન કરેલું લાકડું", "why.f2d":"ટકાઉ, સારી રીતે સૂકવેલા લાકડામાંથી બનાવેલ.",
+    "why.f3t":"વાજબી ભાવ", "why.f3d":"ફૂટ અને પીસ પ્રમાણે સ્પષ્ટ, પારદર્શક ભાવ.",
+    "why.f4t":"ઓનસાઇટ સેવા", "why.f4d":"હળવદ અને આસપાસ 50 કિમીમાં રિપેર સેવા.",
+
+    // categories
+    "home.catEyebrow":"અમારી પ્રોડક્ટ્સ", "home.catTitle":"પ્રોડક્ટ કેટેગરી",
+    "home.catSub":"સુથારીકામ માટે જરૂરી બધું જ એક જગ્યાએ.",
+
+    // products (shared with data + products page)
+    "prod.doorHandle.name":"લાકડાનું ડોર હેન્ડલ", "prod.doorHandle.desc":"દરવાજા અને કબાટ માટે હાથે ઘડેલ હેન્ડલ.",
+    "prod.beading.name":"બિડિંગ પટ્ટી", "prod.beading.desc":"ફર્નિચર ફિનિશિંગ માટે વિવિધ સાઇઝની પટ્ટી.",
+    "prod.gurmala.name":"ગુરમાળા હેન્ડલ", "prod.gurmala.desc":"કુદરતી લાકડામાંથી બનેલ ગુરમાળા હેન્ડલ.",
+    "prod.planner.name":"રંધા (વૂડન પ્લેનર)", "prod.planner.desc":"સુથારો માટે લાકડાના રંધા.",
+    "prod.tools.name":"કન્સ્ટ્રક્શન વૂડન ટૂલ્સ", "prod.tools.desc":"મસ્ટર્ડ હેન્ડલ, કસ્ટમ પાર્ટ્સ અને વધુ.",
+
+    // featured
+    "home.featEyebrow":"ફીચર્ડ", "home.featTitle":"લોકપ્રિય પ્રોડક્ટ્સ",
+    "home.priceHidden":"ભાવ પૂછપરછ પર",
+
+    // repair band
+    "home.repairEyebrow":"સેવા", "home.repairTitle":"ફર્નિચર રિપેર અને મેન્ટેનન્સ",
+    "home.repairDesc":"તૂટેલા સાંધા, ઢીલા હેન્ડલ કે જૂનું ફર્નિચર — અમે તમારા ઘરે આવીને રિપેર કરીએ છીએ.",
+    "home.repair1":"ફર્નિચર રિપેર અને પોલિશ", "home.repair2":"કસ્ટમ વૂડ ટર્નિંગ",
+    "home.repair3":"ડોર હેન્ડલ મેન્યુફેક્ચરિંગ", "home.repair4":"હળવદ + 50 કિમી ઓનસાઇટ",
+    "home.repairCta":"રિપેર સેવા જુઓ",
+
+    // indiamart
+    "home.imartEyebrow":"આખા ગુજરાતમાં", "home.imartTitle":"IndiaMART પર જથ્થાબંધ ખરીદો",
+    "home.imartDesc":"ગુજરાતભરના વેપારીઓ અને સુથારો માટે — IndiaMART દ્વારા ઓર્ડર કરો.",
+    "home.imartCta":"IndiaMART પર જુઓ",
+
+    // testimonials
+    "home.testiEyebrow":"ગ્રાહકોના અભિપ્રાય", "home.testiTitle":"સુથારો અને ગ્રાહકોનો ભરોસો",
+    "home.t1":"હેન્ડલ અને પટ્ટીની ક્વોલિટી ખૂબ સારી છે. માપ એકદમ સચોટ.",
+    "home.t1n":"રમેશ સુથાર", "home.t1r":"ફર્નિચર મેકર, મોરબી",
+    "home.t2":"ઘરે આવીને ફર્નિચર રિપેર કરી આપ્યું, ભાવ પણ વાજબી.",
+    "home.t2n":"નીતા પટેલ", "home.t2r":"ગ્રાહક, હળવદ",
+    "home.t3":"જથ્થાબંધ પટ્ટીનો ઓર્ડર સમયસર મળ્યો. ભરોસાપાત્ર.",
+    "home.t3n":"અલ્તાફ શેખ", "home.t3r":"કોન્ટ્રાક્ટર, ધ્રાંગધ્રા",
+
+    // faq
+    "home.faqEyebrow":"સામાન્ય પ્રશ્નો", "home.faqTitle":"વારંવાર પૂછાતા પ્રશ્નો",
+    "home.q1":"ભાવ કેમ સીધા દેખાતા નથી?",
+    "home.a1":"દરેક ઓર્ડર સાઇઝ અને જથ્થા પ્રમાણે અલગ હોય છે. તમારી વિગત આપો, અમે ચોક્કસ ભાવ વોટ્સએપ પર જણાવીશું.",
+    "home.q2":"તમે કયા વિસ્તારમાં સેવા આપો છો?",
+    "home.a2":"હળવદ અને આસપાસ 50 કિમી — મોરબી, માળિયા, ટંકારા, ધ્રાંગધ્રા વગેરે. પ્રોડક્ટ્સ આખા ગુજરાતમાં IndiaMART દ્વારા.",
+    "home.q3":"શું તમે જથ્થાબંધ ઓર્ડર લો છો?",
+    "home.a3":"હા, સુથારો, કોન્ટ્રાક્ટરો અને દુકાનદારો માટે જથ્થાબંધ ભાવ ઉપલબ્ધ છે.",
+    "home.q4":"ફર્નિચર રિપેર માટે ઘરે આવો છો?",
+    "home.a4":"હા, હળવદ + 50 કિમીમાં ઓનસાઇટ રિપેર સેવા આપીએ છીએ.",
+    "home.q5":"ઓર્ડર કેવી રીતે આપવો?",
+    "home.a5":"વોટ્સએપ પર મેસેજ કરો અથવા 'ભાવ જાણો' ફોર્મ ભરો — અમે તરત જવાબ આપીશું.",
+
+    // contact teaser
+    "home.contactEyebrow":"સંપર્ક", "home.contactTitle":"આજે જ પૂછપરછ કરો",
+    "home.ct1t":"અમને મળો", "home.ct2t":"વોટ્સએપ / કૉલ", "home.ct3t":"કામના કલાકો"
   },
   en: {
     "cta.whatsapp":"Chat on WhatsApp",
 
-    "nav.home":"Home",
-    "nav.products":"Products",
-    "nav.repair":"Furniture Repair",
-    "nav.about":"About",
-    "nav.contact":"Contact",
-    "nav.pricing":"Request Price",
-    "nav.privacy":"Privacy Policy",
-    "nav.lang":"ગુજરાતી",
+    "nav.home":"Home", "nav.products":"Products", "nav.repair":"Furniture Repair",
+    "nav.about":"About", "nav.contact":"Contact", "nav.pricing":"Request Price",
+    "nav.privacy":"Privacy Policy", "nav.lang":"ગુજરાતી",
 
-    "cta.enquiry":"Enquire Now",
-    "cta.requestPrice":"Request Price",
-    "cta.viewProducts":"View Products",
-    "cta.whatsappNow":"Ask on WhatsApp",
+    "cta.enquiry":"Enquire Now", "cta.requestPrice":"Request Price",
+    "cta.viewProducts":"View Products", "cta.whatsappNow":"Ask on WhatsApp",
 
     "footer.tagline":"Handcrafted wooden hardware and furniture repair across Halvad + 50 km.",
-    "footer.links":"Quick Links",
-    "footer.contactHead":"Contact",
-    "footer.serveHead":"Service Area",
+    "footer.links":"Quick Links", "footer.contactHead":"Contact", "footer.serveHead":"Service Area",
     "footer.serveArea":"Halvad, Morbi, Maliya, Tankara, Dhrangadhra and within 50 km.",
-    "footer.hours":"Mon–Sat · 9:00–20:00",
-    "footer.indiamart":"Buy on IndiaMART",
+    "footer.hours":"Mon–Sat · 9:00–20:00", "footer.indiamart":"Buy on IndiaMART",
     "footer.rights":"All rights reserved.",
 
-    "contact.address":"1/2, Behind Nexa Showroom, Maliya Highway, Halvad – 363330"
+    "contact.address":"1/2, Behind Nexa Showroom, Maliya Highway, Halvad – 363330",
+
+    "home.eyebrow":"Halvad • Handcrafted",
+    "home.heroTitle":"Wooden handles, beading strips & planes — precise to the inch",
+    "home.heroSub":"Shree Vishwakarma Wood Craft — dependable wooden hardware for carpenters and furniture makers, plus on-site furniture repair across Halvad + 50 km.",
+    "home.heroBadge":"10+ years of craft",
+    "home.trust1b":"10+", "home.trust1s":"years crafting",
+    "home.trust2b":"50 km", "home.trust2s":"on-site service",
+    "home.trust3b":"100%", "home.trust3s":"handmade",
+
+    "home.whyEyebrow":"Why choose us", "home.whyTitle":"Craft that lasts",
+    "why.f1t":"Handmade precision", "why.f1d":"Every handle and strip is shaped by hand, measured to size.",
+    "why.f2t":"Seasoned wood", "why.f2d":"Made from durable, well-seasoned timber.",
+    "why.f3t":"Fair pricing", "why.f3d":"Clear per-foot and per-piece rates, no surprises.",
+    "why.f4t":"On-site service", "why.f4d":"Repair service across Halvad and 50 km around.",
+
+    "home.catEyebrow":"Our products", "home.catTitle":"Product categories",
+    "home.catSub":"Everything the workshop needs, in one place.",
+
+    "prod.doorHandle.name":"Wooden Door Handle", "prod.doorHandle.desc":"Hand-shaped handles for doors and cabinets.",
+    "prod.beading.name":"Beading Strip (Bidding Patti)", "prod.beading.desc":"Finishing strips in multiple sizes.",
+    "prod.gurmala.name":"Natural Wood Gurmala Handle", "prod.gurmala.desc":"Gurmala handles in natural wood.",
+    "prod.planner.name":"Wooden Planer (Randha)", "prod.planner.desc":"Wooden planes for carpenters.",
+    "prod.tools.name":"Construction Wooden Tools", "prod.tools.desc":"Mustard handles, custom parts and more.",
+
+    "home.featEyebrow":"Featured", "home.featTitle":"Popular products",
+    "home.priceHidden":"Price on request",
+
+    "home.repairEyebrow":"Service", "home.repairTitle":"Furniture repair & maintenance",
+    "home.repairDesc":"Broken joints, loose handles or old furniture — we repair on-site at your home.",
+    "home.repair1":"Furniture repair & polish", "home.repair2":"Custom wood turning",
+    "home.repair3":"Door handle manufacturing", "home.repair4":"Halvad + 50 km on-site",
+    "home.repairCta":"See repair services",
+
+    "home.imartEyebrow":"Across Gujarat", "home.imartTitle":"Buy wholesale on IndiaMART",
+    "home.imartDesc":"For traders and carpenters across Gujarat — order via IndiaMART.",
+    "home.imartCta":"View on IndiaMART",
+
+    "home.testiEyebrow":"Testimonials", "home.testiTitle":"Trusted by carpenters & customers",
+    "home.t1":"The handle and strip quality is excellent, and sizes are spot-on.",
+    "home.t1n":"Ramesh Suthar", "home.t1r":"Furniture maker, Morbi",
+    "home.t2":"They repaired our furniture at home, and the price was fair.",
+    "home.t2n":"Nita Patel", "home.t2r":"Customer, Halvad",
+    "home.t3":"Our bulk strip order arrived on time. Reliable people.",
+    "home.t3n":"Altaf Shaikh", "home.t3r":"Contractor, Dhrangadhra",
+
+    "home.faqEyebrow":"FAQ", "home.faqTitle":"Frequently asked questions",
+    "home.q1":"Why aren't prices shown directly?",
+    "home.a1":"Every order varies by size and quantity. Share your details and we'll confirm the exact price on WhatsApp.",
+    "home.q2":"Which areas do you serve?",
+    "home.a2":"Halvad and 50 km around — Morbi, Maliya, Tankara, Dhrangadhra. Products ship across Gujarat via IndiaMART.",
+    "home.q3":"Do you take bulk orders?",
+    "home.a3":"Yes — wholesale rates are available for carpenters, contractors and retailers.",
+    "home.q4":"Do you come home for furniture repair?",
+    "home.a4":"Yes, we provide on-site repair across Halvad + 50 km.",
+    "home.q5":"How do I place an order?",
+    "home.a5":"Message us on WhatsApp or fill the 'Request Price' form — we'll respond quickly.",
+
+    "home.contactEyebrow":"Get in touch", "home.contactTitle":"Enquire today",
+    "home.ct1t":"Visit us", "home.ct2t":"WhatsApp / Call", "home.ct3t":"Working hours"
   }
 };
