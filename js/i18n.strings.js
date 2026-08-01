@@ -101,7 +101,23 @@ export const strings = {
     "products.filterAll":"બધું", "products.filterHandles":"હેન્ડલ",
     "products.filterStrips":"પટ્ટી", "products.filterTools":"ટૂલ્સ",
     "products.none":"કોઈ પ્રોડક્ટ મળી નથી.", "products.sizesLabel":"સાઇઝ ઉપલબ્ધ",
-    "crumb.home":"હોમ"
+    "crumb.home":"હોમ",
+
+    // lead form + calculator
+    "lead.eyebrow":"ભાવ જાણો",
+    "lead.note":"તમારી વિગત આપો — ભાવનો અંદાજ તરત દેખાશે અને વોટ્સએપ પર કન્ફર્મ કરી શકશો.",
+    "lead.product":"પ્રોડક્ટ", "lead.name":"નામ", "lead.email":"ઈમેલ",
+    "lead.phone":"ફોન / વોટ્સએપ નંબર", "lead.submit":"ભાવ જુઓ",
+    "lead.errName":"કૃપા કરીને નામ લખો.", "lead.errEmail":"માન્ય ઈમેલ લખો.",
+    "lead.errPhone":"માન્ય ફોન નંબર લખો (ઓછામાં ઓછા 7 અંક).",
+    "calc.size":"સાઇઝ", "calc.grade":"ગ્રેડ", "calc.gradeFull":"ફુલ કલર", "calc.gradeB":"B ગ્રેડ",
+    "calc.qtyInch":"લંબાઈ (ઇંચ)", "calc.qtyFoot":"લંબાઈ (ફૂટ)", "calc.qtyPiece":"નંગ",
+    "calc.unitInch":"ઇંચ", "calc.unitFoot":"ફૂટ", "calc.unitPiece":"નંગ",
+    "calc.estimate":"અંદાજિત ભાવ", "calc.confirmWa":"વોટ્સએપ પર કન્ફર્મ કરો",
+    "calc.enquiryNote":"આ પ્રોડક્ટ માટે ભાવ પૂછપરછ પર છે — વોટ્સએપ પર પૂછો.",
+    "calc.approxNote":"આ ફક્ત અંદાજ છે; આખરી ભાવ વોટ્સએપ પર કન્ફર્મ થશે.",
+    "pr.eyebrow":"ભાવ પૂછો", "pr.title":"ભાવની પૂછપરછ",
+    "pr.sub":"પ્રોડક્ટ પસંદ કરો, વિગત ભરો અને તરત અંદાજિત ભાવ મેળવો."
   },
   en: {
     "cta.whatsapp":"Chat on WhatsApp",
@@ -186,6 +202,21 @@ export const strings = {
     "products.filterAll":"All", "products.filterHandles":"Handles",
     "products.filterStrips":"Strips", "products.filterTools":"Tools",
     "products.none":"No products found.", "products.sizesLabel":"sizes available",
-    "crumb.home":"Home"
+    "crumb.home":"Home",
+
+    "lead.eyebrow":"Request price",
+    "lead.note":"Share your details — an estimated price appears instantly and you can confirm on WhatsApp.",
+    "lead.product":"Product", "lead.name":"Name", "lead.email":"Email",
+    "lead.phone":"Phone / WhatsApp number", "lead.submit":"Show price",
+    "lead.errName":"Please enter your name.", "lead.errEmail":"Enter a valid email.",
+    "lead.errPhone":"Enter a valid phone number (at least 7 digits).",
+    "calc.size":"Size", "calc.grade":"Grade", "calc.gradeFull":"Full colour", "calc.gradeB":"B grade",
+    "calc.qtyInch":"Length (inches)", "calc.qtyFoot":"Length (feet)", "calc.qtyPiece":"Quantity (pieces)",
+    "calc.unitInch":"inch", "calc.unitFoot":"foot", "calc.unitPiece":"piece",
+    "calc.estimate":"Estimated price", "calc.confirmWa":"Confirm on WhatsApp",
+    "calc.enquiryNote":"This product is priced on request — ask on WhatsApp.",
+    "calc.approxNote":"This is an estimate only; the final price is confirmed on WhatsApp.",
+    "pr.eyebrow":"Request price", "pr.title":"Price enquiry",
+    "pr.sub":"Pick a product, fill in your details and get an instant estimate."
   }
 };
