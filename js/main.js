@@ -33,6 +33,21 @@ function initChrome(){
     set(range.value);
     range.addEventListener("input", ()=> set(range.value));
   });
+
+  // contact form → WhatsApp message
+  const cf = document.getElementById("contact-form");
+  cf?.addEventListener("submit", e=>{
+    e.preventDefault();
+    const fd = new FormData(cf);
+    const name = (fd.get("name")||"").trim();
+    const phone = (fd.get("phone")||"").trim();
+    const message = (fd.get("message")||"").trim();
+    const text = [
+      "Hello Shree Vishwakarma Wood Craft,",
+      `Name: ${name||"-"}`, `Phone: ${phone||"-"}`, `Message: ${message||"-"}`
+    ].join("\n");
+    window.open("https://wa.me/919723900494?text=" + encodeURIComponent(text), "_blank", "noopener");
+  });
 }
 
 document.addEventListener("DOMContentLoaded", ()=>{

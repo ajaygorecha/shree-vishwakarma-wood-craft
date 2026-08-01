@@ -134,7 +134,49 @@ export const strings = {
     "repair.before":"પહેલાં", "repair.after":"પછી",
     "repair.ctaTitle":"તમારું ફર્નિચર રિપેર કરાવો",
     "repair.ctaSub":"આજે જ વોટ્સએપ પર ફોટો મોકલો — અમે અંદાજ આપીશું.",
-    "crumb.repair":"ફર્નિચર રિપેર"
+    "crumb.repair":"ફર્નિચર રિપેર",
+
+    // about
+    "about.eyebrow":"અમારા વિશે", "about.title":"શ્રી વિશ્વકર્માની પરંપરામાં લાકડાની કારીગરી",
+    "about.lead":"હળવદમાં હાથબનાવટના લાકડાના હેન્ડલ, પટ્ટી અને ટૂલ્સ બનાવતી અમારી નાનકડી પણ ભરોસાપાત્ર વર્કશોપ.",
+    "about.storyTitle":"અમારી વાર્તા",
+    "about.p1":"શ્રી વિશ્વકર્મા વુડ ક્રાફ્ટ એ સુથારી અને લાકડાની કારીગરીની પરંપરાને આગળ વધારે છે. અમે દરવાજા-કબાટના હેન્ડલ, બિડિંગ પટ્ટી, ગુરમાળા હેન્ડલ, રંધા અને કન્સ્ટ્રક્શન ટૂલ્સ હાથે ઘડીએ છીએ.",
+    "about.p2":"દરેક પ્રોડક્ટ સીઝન કરેલા, ટકાઉ લાકડામાંથી માપસર બને છે. સુથારો, કોન્ટ્રાક્ટરો અને ફર્નિચર બનાવનારાઓ અમારી ક્વોલિટી અને વાજબી ભાવ પર ભરોસો રાખે છે.",
+    "about.p3":"પ્રોડક્ટ્સ સાથે અમે હળવદ + 50 કિમીમાં ઓનસાઇટ ફર્નિચર રિપેર સેવા પણ આપીએ છીએ, અને IndiaMART દ્વારા આખા ગુજરાતમાં પહોંચીએ છીએ.",
+    "about.valuesTitle":"શા માટે ગ્રાહકો અમને પસંદ કરે છે",
+    "about.stat1b":"10+", "about.stat1s":"વર્ષનો અનુભવ",
+    "about.stat2b":"5000+", "about.stat2s":"પ્રોડક્ટ્સ ડિલિવર",
+    "about.stat3b":"50 કિમી", "about.stat3s":"ઓનસાઇટ સેવા વિસ્તાર",
+    "about.ctaTitle":"ચાલો સાથે કામ કરીએ",
+    "about.ctaSub":"પ્રોડક્ટ કે રિપેર માટે આજે જ વોટ્સએપ પર સંપર્ક કરો.",
+    "crumb.about":"અમારા વિશે",
+
+    // contact
+    "contact.pageEyebrow":"સંપર્ક", "contact.pageTitle":"અમારો સંપર્ક કરો",
+    "contact.pageSub":"પ્રોડક્ટ, ભાવ કે ફર્નિચર રિપેર માટે — અમે તમારી મદદ માટે તૈયાર છીએ.",
+    "contact.visitTitle":"સરનામું", "contact.callTitle":"ફોન / વોટ્સએપ", "contact.hoursTitle":"કામના કલાકો",
+    "contact.formTitle":"મેસેજ મોકલો", "contact.fMessage":"તમારો સંદેશ",
+    "contact.send":"વોટ્સએપ પર મોકલો", "contact.mapTitle":"અમને શોધો",
+    "crumb.contact":"સંપર્ક",
+
+    // privacy
+    "privacy.eyebrow":"કાનૂની", "privacy.title":"પ્રાઇવસી પોલિસી",
+    "privacy.updated":"છેલ્લે અપડેટ: ઓગસ્ટ 2026",
+    "privacy.h1":"અમે કઈ માહિતી લઈએ છીએ",
+    "privacy.b1":"જ્યારે તમે ભાવ પૂછપરછ કે સંપર્ક ફોર્મ ભરો છો, ત્યારે અમે તમારું નામ, ઈમેલ અને ફોન નંબર લઈએ છીએ. આ સાઇટ સ્ટેટિક છે — આ માહિતી કોઈ સર્વર પર સંગ્રહાતી નથી; તે સીધી વોટ્સએપ સંદેશમાં જ વપરાય છે.",
+    "privacy.h2":"માહિતીનો ઉપયોગ",
+    "privacy.b2":"તમારી માહિતીનો ઉપયોગ ફક્ત તમારી પૂછપરછનો જવાબ આપવા અને ભાવ/સેવા વિશે વોટ્સએપ પર વાત કરવા માટે થાય છે.",
+    "privacy.h3":"માહિતી શેર કરવી",
+    "privacy.b3":"અમે તમારી અંગત માહિતી કોઈ ત્રીજા પક્ષને વેચતા કે શેર કરતા નથી. વોટ્સએપ પર મોકલેલ સંદેશ WhatsApp ની પોતાની પ્રાઇવસી પોલિસી હેઠળ આવે છે.",
+    "privacy.h4":"તમારા હક્ક",
+    "privacy.b4":"તમે કોઈપણ સમયે વોટ્સએપ પર અમારો સંપર્ક કરીને તમારી માહિતી અંગે પૂછી શકો છો.",
+    "privacy.h5":"સંપર્ક",
+    "privacy.b5":"પ્રશ્નો માટે: +91 97239 00494 અથવા હળવદ સ્થિત અમારી વર્કશોપ.",
+    "crumb.privacy":"પ્રાઇવસી પોલિસી",
+
+    // 404
+    "nf.title":"પેજ મળ્યું નથી", "nf.sub":"માફ કરશો, તમે શોધો છો તે પેજ ઉપલબ્ધ નથી.",
+    "nf.home":"હોમ પર જાઓ"
   },
   en: {
     "cta.whatsapp":"Chat on WhatsApp",
@@ -250,6 +292,44 @@ export const strings = {
     "repair.before":"Before", "repair.after":"After",
     "repair.ctaTitle":"Get your furniture repaired",
     "repair.ctaSub":"Send a photo on WhatsApp today — we'll share an estimate.",
-    "crumb.repair":"Furniture Repair"
+    "crumb.repair":"Furniture Repair",
+
+    "about.eyebrow":"About us", "about.title":"Woodcraft in the tradition of Shree Vishwakarma",
+    "about.lead":"A small but dependable Halvad workshop making handcrafted wooden handles, strips and tools.",
+    "about.storyTitle":"Our story",
+    "about.p1":"Shree Vishwakarma Wood Craft carries forward a tradition of carpentry and woodcraft. We hand-shape door and cabinet handles, beading strips, Gurmala handles, planes and construction tools.",
+    "about.p2":"Every product is made to size from seasoned, durable wood. Carpenters, contractors and furniture makers trust us for quality and fair pricing.",
+    "about.p3":"Alongside products, we provide on-site furniture repair across Halvad + 50 km, and reach customers across Gujarat through IndiaMART.",
+    "about.valuesTitle":"Why customers choose us",
+    "about.stat1b":"10+", "about.stat1s":"years of craft",
+    "about.stat2b":"5000+", "about.stat2s":"products delivered",
+    "about.stat3b":"50 km", "about.stat3s":"on-site service radius",
+    "about.ctaTitle":"Let's work together",
+    "about.ctaSub":"Message us on WhatsApp today for products or repair.",
+    "crumb.about":"About",
+
+    "contact.pageEyebrow":"Contact", "contact.pageTitle":"Get in touch",
+    "contact.pageSub":"For products, pricing or furniture repair — we're here to help.",
+    "contact.visitTitle":"Address", "contact.callTitle":"Phone / WhatsApp", "contact.hoursTitle":"Working hours",
+    "contact.formTitle":"Send a message", "contact.fMessage":"Your message",
+    "contact.send":"Send on WhatsApp", "contact.mapTitle":"Find us",
+    "crumb.contact":"Contact",
+
+    "privacy.eyebrow":"Legal", "privacy.title":"Privacy Policy",
+    "privacy.updated":"Last updated: August 2026",
+    "privacy.h1":"What we collect",
+    "privacy.b1":"When you fill in a price-request or contact form, we collect your name, email and phone number. This site is static — that information is not stored on any server; it is used only to build a WhatsApp message.",
+    "privacy.h2":"How we use it",
+    "privacy.b2":"Your details are used only to respond to your enquiry and to discuss pricing or service with you on WhatsApp.",
+    "privacy.h3":"Sharing",
+    "privacy.b3":"We do not sell or share your personal information with third parties. Messages sent over WhatsApp are subject to WhatsApp's own privacy policy.",
+    "privacy.h4":"Your rights",
+    "privacy.b4":"You can contact us on WhatsApp at any time to ask about the information you have shared.",
+    "privacy.h5":"Contact",
+    "privacy.b5":"For questions: +91 97239 00494 or our workshop in Halvad.",
+    "crumb.privacy":"Privacy Policy",
+
+    "nf.title":"Page not found", "nf.sub":"Sorry, the page you're looking for isn't available.",
+    "nf.home":"Back to home"
   }
 };
