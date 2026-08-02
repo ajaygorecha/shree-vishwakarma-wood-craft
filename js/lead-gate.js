@@ -4,7 +4,7 @@ import { estimate, buildWhatsappUrl } from "./pricing.js";
 import { getProduct, products } from "./data/products.js";
 import { t, applyLanguage } from "./i18n.js";
 
-let currentLead = null;   // { name, email, phone }
+let currentLead = null;   // { name, phone }
 let modal = null;
 let modalProduct = null;
 let uid = 0;
@@ -16,7 +16,7 @@ function showErr(el, msg){ el.textContent = msg; el.hidden = false; }
 
 function field(key, name, type){
   const id = `lf-${name}-${++uid}`;
-  const auto = name === "name" ? "name" : name === "email" ? "email" : "tel";
+  const auto = name === "name" ? "name" : "tel";
   return `<div class="field">
     <label for="${id}" data-i18n="${key}"></label>
     <input id="${id}" name="${name}" type="${type}" autocomplete="${auto}" required>
@@ -27,21 +27,20 @@ function formHTML(){
   return `<form class="lead-form" novalidate>
     <p class="lm-note" data-i18n="lead.note"></p>
     ${field("lead.name","name","text")}
-    ${field("lead.email","email","email")}
     ${field("lead.phone","phone","tel")}
     <p class="form-error" role="alert" hidden></p>
     <button class="btn btn-primary" type="submit" data-i18n="lead.submit"></button>
   </form>`;
 }
 
+function noteKeyFor(p){ return p && p.category === "furniture" ? "lead.noteFurniture" : "lead.note"; }
+
 function calcInnerHTML(p){
   const sizeRow = (p.priceModel === "perFoot" || p.priceModel === "perPiece") ? `
     <div class="calc-row">
       <label class="calc-size-label" data-i18n="calc.size"></label>
-      <select class="calc-size">${p.sizes.map(s=>{
-        const label = p.priceModel === "perFoot" ? `${s.mm} mm (${s.code})` : s.code;
-        return `<option value="${s.code}">${label}</option>`;
-      }).join("")}</select>
+      <select class="calc-size">${p.sizes.map(s=>
+        `<option value="${s.code}">${s.code}</option>`).join("")}</select>
     </div>` : "";
   const gradeRow = p.priceModel === "perFoot" ? `
     <div class="calc-row">
@@ -111,15 +110,13 @@ function wireForm(scope, getProd, getCC){
     const lang = currentLang();
     const fd = new FormData(form);
     const name = (fd.get("name")||"").trim();
-    const email = (fd.get("email")||"").trim();
     const phone = (fd.get("phone")||"").trim();
     const err = form.querySelector(".form-error");
     if(!name) return showErr(err, t("lead.errName", lang));
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return showErr(err, t("lead.errEmail", lang));
     if(phone.replace(/\D/g,"").length < 7) return showErr(err, t("lead.errPhone", lang));
     err.hidden = true;
 
-    currentLead = { name, email, phone };
+    currentLead = { name, phone };
     const p = getProd();
     if(!p) return;
     const cc = getCC();
@@ -161,6 +158,7 @@ function openModal(id){
   m.querySelector(".lm-title").textContent = t(p.nameKey, lang);
   const form = m.querySelector(".lead-form");
   form.hidden = false; form.reset();
+  m.querySelector(".lm-note").setAttribute("data-i18n", noteKeyFor(p));
   m.querySelector(".form-error").hidden = true;
   const cc = m.querySelector(".calc-container");
   cc.hidden = true; cc.innerHTML = "";
@@ -182,16 +180,20 @@ function mountInline(){
     ${formHTML()}
     <div class="calc-container" hidden></div>`;
   const sel = host.querySelector(".pr-product");
+  const note = host.querySelector(".lm-note");
+  const syncNote = ()=> note.setAttribute("data-i18n", noteKeyFor(getProduct(sel.value)));
   wireForm(host, ()=> getProduct(sel.value), ()=> host.querySelector(".calc-container"));
   sel.addEventListener("change", ()=>{
+    syncNote();
     const cc = host.querySelector(".calc-container");
+    const p = getProduct(sel.value);
     if(!cc.hidden && currentLead){
-      const p = getProduct(sel.value);
       cc.innerHTML = calcInnerHTML(p);
-      applyLanguage(currentLang(), host);
       setupCalc(cc, p, ()=> currentLead);
     }
+    applyLanguage(currentLang(), host);
   });
+  syncNote();
   applyLanguage(lang, host);
 }
 

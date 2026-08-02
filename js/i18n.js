@@ -2,7 +2,8 @@ import { strings } from "./i18n.strings.js";
 const KEY = "svwc-lang";
 
 export function t(key, lang){
-  return (strings[lang] && strings[lang][key]) ?? strings.gu[key] ?? key;
+  // English is the primary language; fall back to en, then to the key itself.
+  return (strings[lang] && strings[lang][key]) ?? strings.en[key] ?? key;
 }
 
 export function applyLanguage(lang, root=document){
@@ -22,8 +23,8 @@ export function applyLanguage(lang, root=document){
 }
 
 export function initLanguage(){
-  let lang = "gu";
-  try{ lang = localStorage.getItem(KEY) || "gu"; }catch{}
+  let lang = "en";
+  try{ lang = localStorage.getItem(KEY) || "en"; }catch{}
   applyLanguage(lang);
   document.querySelectorAll("[data-lang-toggle]").forEach(btn=>{
     btn.addEventListener("click", ()=>{
