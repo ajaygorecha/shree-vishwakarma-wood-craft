@@ -27,7 +27,7 @@ function cardHTML(p){
     ? `<div class="pcard-media"><img src="${p.image}.webp" alt="" width="1240" height="930" loading="lazy" data-i18n-attr="alt:${p.nameKey}"></div>`
     : `<div class="pcard-media"><div class="pcard-placeholder">
          <span class="made-tag" data-i18n="home.madeTag"></span>
-         <i class="pp-ic ri-sofa-line"></i>
+         <i class="pp-ic ${p.icon || "ri-sofa-line"}"></i>
          <span class="pp-name" data-i18n="${p.nameKey}"></span>
        </div></div>`;
   const chips = chipsFor(p);
@@ -70,17 +70,20 @@ function setCategory(cat){
   render();
 }
 
-function init(){
+function categoryFromHash(){
   const hash = location.hash.replace("#","");
-  const valid = ["furniture","hardware"];
-  const start = valid.includes(hash) ? hash : "all";
+  return ["furniture","hardware"].includes(hash) ? hash : "all";
+}
 
+function init(){
   filterBtns.forEach(b=> b.addEventListener("click", ()=> setCategory(b.dataset.category)));
   searchInput?.addEventListener("input", e=>{ query = e.target.value; render(); });
   document.querySelectorAll("[data-lang-toggle]").forEach(btn=>
     btn.addEventListener("click", ()=> setTimeout(render, 0)));
+  // react to Furniture/Products nav links (fragment-only navigation)
+  window.addEventListener("hashchange", ()=> setCategory(categoryFromHash()));
 
-  setCategory(start);
+  setCategory(categoryFromHash());
 }
 
 document.addEventListener("DOMContentLoaded", init);

@@ -3,13 +3,13 @@
 //   "hardware"  — wooden hardware/tools with a size + price calculator
 export const products = [
   // ---------- FURNITURE (enquiry only) ----------
-  { id:"table",        category:"furniture", nameKey:"prod.table.name",    descKey:"prod.table.desc",    priceModel:"enquiry", image:null, sizes:[] },
-  { id:"chair",        category:"furniture", nameKey:"prod.chair.name",    descKey:"prod.chair.desc",    priceModel:"enquiry", image:null, sizes:[] },
-  { id:"sofa",         category:"furniture", nameKey:"prod.sofa.name",     descKey:"prod.sofa.desc",     priceModel:"enquiry", image:null, sizes:[] },
-  { id:"tv-unit",      category:"furniture", nameKey:"prod.tvunit.name",   descKey:"prod.tvunit.desc",   priceModel:"enquiry", image:null, sizes:[] },
-  { id:"bed",          category:"furniture", nameKey:"prod.bed.name",      descKey:"prod.bed.desc",      priceModel:"enquiry", image:null, sizes:[] },
-  { id:"wooden-door",  category:"furniture", nameKey:"prod.door.name",     descKey:"prod.door.desc",     priceModel:"enquiry", image:null, sizes:[] },
-  { id:"custom",       category:"furniture", nameKey:"prod.custom.name",   descKey:"prod.custom.desc",   priceModel:"enquiry", image:null, sizes:[] },
+  { id:"table",        category:"furniture", nameKey:"prod.table.name",  descKey:"prod.table.desc",  icon:"ri-table-line",     priceModel:"enquiry", image:null, sizes:[] },
+  { id:"chair",        category:"furniture", nameKey:"prod.chair.name",  descKey:"prod.chair.desc",  icon:"ri-sofa-line",      priceModel:"enquiry", image:null, sizes:[] },
+  { id:"sofa",         category:"furniture", nameKey:"prod.sofa.name",   descKey:"prod.sofa.desc",   icon:"ri-sofa-line",      priceModel:"enquiry", image:null, sizes:[] },
+  { id:"tv-unit",      category:"furniture", nameKey:"prod.tvunit.name", descKey:"prod.tvunit.desc", icon:"ri-tv-2-line",      priceModel:"enquiry", image:null, sizes:[] },
+  { id:"bed",          category:"furniture", nameKey:"prod.bed.name",    descKey:"prod.bed.desc",    icon:"ri-hotel-bed-line", priceModel:"enquiry", image:null, sizes:[] },
+  { id:"wooden-door",  category:"furniture", nameKey:"prod.door.name",   descKey:"prod.door.desc",   icon:"ri-door-open-line", priceModel:"enquiry", image:null, sizes:[] },
+  { id:"custom",       category:"furniture", nameKey:"prod.custom.name", descKey:"prod.custom.desc", icon:"ri-magic-line",     priceModel:"enquiry", image:null, sizes:[] },
 
   // ---------- HARDWARE / TOOLS (priced) ----------
   { id:"door-handle", category:"hardware", nameKey:"prod.doorHandle.name", descKey:"prod.doorHandle.desc",
