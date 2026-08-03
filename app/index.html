@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wood Craft Billing — Shree Vishwakarma</title>
+  <meta name="description" content="Estimate, invoice and price-list generator for wooden products — Shree Vishwakarma Wood Craft.">
+  <meta name="theme-color" content="#0B1F3C">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../favicon.svg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Wood Craft Billing">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rasa:wght@500;600;700&family=Hind+Vadodara:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <script defer src="vendor/jspdf.umd.min.js"></script>
+  <script defer src="vendor/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="app-brand" href="#products">
+      <img src="../assets/brand/logo.webp" alt="Shree Vishwakarma Wood Craft" width="140" height="43">
+    </a>
+    <button id="install-btn" class="install-btn" hidden><i class="ri-download-2-line"></i><span>Install</span></button>
+  </header>
+
+  <main id="view" class="app-main"><!-- rendered by app.js --></main>
+
+  <nav class="tabbar" aria-label="Sections">
+    <a class="tab" data-view="products" href="#products"><i class="ri-archive-2-line"></i><span>Products</span></a>
+    <a class="tab" data-view="estimate" href="#estimate"><i class="ri-file-list-3-line"></i><span>Estimate</span></a>
+    <a class="tab" data-view="invoice" href="#invoice"><i class="ri-bill-line"></i><span>Invoice</span></a>
+    <a class="tab" data-view="pricelist" href="#pricelist"><i class="ri-price-tag-3-line"></i><span>Prices</span></a>
+    <a class="tab" data-view="history" href="#history"><i class="ri-history-line"></i><span>History</span></a>
+  </nav>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
