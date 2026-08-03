@@ -46,7 +46,7 @@ async function generate(doc, share){
   try{
     const pdf = await import("./pdf.js");
     const settings = store.getSettings();
-    const blob = doc.type === "invoice" ? pdf.invoicePDF(doc, settings) : pdf.estimatePDF(doc, settings);
+    const blob = await (doc.type === "invoice" ? pdf.invoicePDF(doc, settings) : pdf.estimatePDF(doc, settings));
     const name = pdf.pdfFilename(doc);
     if(share) await pdf.sharePDF(blob, name); else pdf.downloadPDF(blob, name);
   }catch(err){ console.error(err); toast("PDF module not ready"); }

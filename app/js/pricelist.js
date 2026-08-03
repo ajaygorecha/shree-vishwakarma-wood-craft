@@ -35,7 +35,7 @@ export function render(el){
 async function generate(share){
   try{
     const pdf = await import("./pdf.js");
-    const blob = pdf.priceListPDF(store.getProducts(), store.getSettings());
+    const blob = await pdf.priceListPDF(store.getProducts(), store.getSettings());
     const name = "Price-List.pdf";
     if(share) await pdf.sharePDF(blob, name); else pdf.downloadPDF(blob, name);
   }catch(err){ console.error(err); toast("PDF module not ready"); }
