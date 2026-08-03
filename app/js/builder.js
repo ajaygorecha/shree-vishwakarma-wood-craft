@@ -1,0 +1,133 @@
+// builder.js — shared item builder + totals used by Estimate and Invoice screens.
+import * as store from "./store.js";
+import { $, $$, money, esc } from "./ui.js";
+import { lineAmount, computeTotals } from "./totals.js";
+
+function lineHTML(products){
+  const opts = products.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
+  return `<div class="line">
+    <div class="line-main">
+      <select class="l-product"><option value="">Select product…</option>${opts}</select>
+      <div class="line-controls">
+        <select class="l-size" aria-label="Size"></select>
+        <select class="l-grade" aria-label="Grade" hidden></select>
+        <input class="qty" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="Quantity">
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.3rem">
+      <span class="amount">₹0</span>
+      <button class="rm-line" aria-label="Remove item"><i class="ri-close-line"></i></button>
+    </div>
+  </div>`;
+}
+
+function populateSize(lineEl, p){
+  const sizeSel = $(".l-size", lineEl);
+  sizeSel.innerHTML = p ? p.sizes.map(s => `<option value="${esc(s.label)}">${esc(s.label)}</option>`).join("") : "";
+  const gradeSel = $(".l-grade", lineEl);
+  if(p && p.hasGrade){
+    gradeSel.hidden = false;
+    gradeSel.innerHTML = `<option value="A">Grade A</option><option value="B">Grade B</option>`;
+  }else{
+    gradeSel.hidden = true;
+    gradeSel.innerHTML = "";
+  }
+}
+
+function lineData(lineEl, products){
+  const p = products.find(x => x.id === $(".l-product", lineEl).value);
+  if(!p) return null;
+  const sizeLabel = $(".l-size", lineEl).value;
+  const size = p.sizes.find(s => s.label === sizeLabel);
+  const gradeSel = $(".l-grade", lineEl);
+  const grade = (p.hasGrade && !gradeSel.hidden) ? gradeSel.value : null;
+  const qty = Number($(".qty", lineEl).value) || 0;
+  const unitPrice = size ? (grade === "B" ? (size.priceB ?? size.priceA) : size.priceA) : 0;
+  return { productId:p.id, productName:p.name, sizeLabel, grade, qty, unitPrice, amount: lineAmount(qty, unitPrice) };
+}
+
+export function mountBuilder(el, opts = {}){
+  const products = store.getProducts();
+  const req = opts.requireCustomer;
+  el.innerHTML = `
+    <div class="card">
+      <h3 style="font-size:1rem;margin-bottom:.6rem">Customer ${req ? "" : '<span class="muted" style="font-weight:400">(optional)</span>'}</h3>
+      <div class="field"><label>Name${req ? " *" : ""}</label><input class="c-name" autocomplete="name"></div>
+      <div class="field"><label>Phone${req ? " *" : ""}</label><input class="c-phone" type="tel" autocomplete="tel"></div>
+      <div class="field" style="margin-bottom:0"><label>Address <span class="muted" style="font-weight:400">(optional)</span></label><textarea class="c-address" rows="2"></textarea></div>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:.6rem">
+        <h3 style="font-size:1rem">Items</h3>
+        <button class="btn btn-ghost btn-sm add-line"><i class="ri-add-line"></i>Add item</button>
+      </div>
+      <div class="lines"></div>
+      <p class="empty-lines muted" style="text-align:center;padding:.8rem;font-size:.9rem">No items yet — tap “Add item”.</p>
+    </div>
+    <div class="totals">
+      <div class="discount-row">
+        <span style="font-weight:600;color:var(--navy)">Discount</span>
+        <select class="d-mode"><option value="amount">₹</option><option value="percent">%</option></select>
+        <input class="d-value" type="number" inputmode="decimal" min="0" step="0.01" value="0">
+      </div>
+      <div class="trow"><span>Subtotal</span><span class="t-sub">₹0</span></div>
+      <div class="trow"><span>Discount</span><span class="t-disc">−₹0</span></div>
+      <div class="trow grand"><span>Total</span><b class="t-total">₹0</b></div>
+    </div>`;
+
+  const linesEl = $(".lines", el);
+  const emptyEl = $(".empty-lines", el);
+
+  function recompute(){
+    emptyEl.hidden = linesEl.children.length > 0;
+    const data = [];
+    $$(".line", linesEl).forEach(lineEl => {
+      const d = lineData(lineEl, products);
+      $(".amount", lineEl).textContent = money(d ? d.amount : 0);
+      data.push(d || { amount: 0 });
+    });
+    const discount = { mode: $(".d-mode", el).value, value: Number($(".d-value", el).value) || 0 };
+    const t = computeTotals(data, discount);
+    $(".t-sub", el).textContent = money(t.subtotal);
+    $(".t-disc", el).textContent = "−" + money(t.discountAmount);
+    $(".t-total", el).textContent = money(t.total);
+  }
+
+  $(".add-line", el).addEventListener("click", ()=>{
+    linesEl.insertAdjacentHTML("beforeend", lineHTML(products));
+    recompute();
+  });
+  linesEl.addEventListener("change", (e)=>{
+    const lineEl = e.target.closest(".line");
+    if(e.target.classList.contains("l-product")){
+      populateSize(lineEl, products.find(p => p.id === e.target.value));
+    }
+    recompute();
+  });
+  linesEl.addEventListener("input", (e)=>{ if(e.target.classList.contains("qty")) recompute(); });
+  linesEl.addEventListener("click", (e)=>{
+    if(e.target.closest(".rm-line")){ e.target.closest(".line").remove(); recompute(); }
+  });
+  $(".d-mode", el).addEventListener("change", recompute);
+  $(".d-value", el).addEventListener("input", recompute);
+
+  // start with one empty line
+  linesEl.insertAdjacentHTML("beforeend", lineHTML(products));
+  recompute();
+
+  return {
+    read(){
+      const lines = $$(".line", linesEl).map(l => lineData(l, products)).filter(d => d && d.sizeLabel && d.qty > 0);
+      const discount = { mode: $(".d-mode", el).value, value: Number($(".d-value", el).value) || 0 };
+      const totals = computeTotals(lines, discount);
+      return {
+        customer: {
+          name: $(".c-name", el).value.trim(),
+          phone: $(".c-phone", el).value.trim(),
+          address: $(".c-address", el).value.trim(),
+        },
+        lines, discount, ...totals,
+      };
+    }
+  };
+}
