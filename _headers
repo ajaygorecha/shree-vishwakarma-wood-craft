@@ -1,0 +1,3 @@
+# Netlify/Cloudflare Pages: keep the internal billing app out of search & AI indexes.
+/app/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noai, noimageai

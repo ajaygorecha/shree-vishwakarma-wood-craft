@@ -1,5 +1,56 @@
+# Public marketing site is crawlable; the internal billing app (/app/) is not.
 User-agent: *
 Allow: /
+Disallow: /app/
 Disallow: /pricing-request.html
+
+# --- AI / LLM crawlers: keep the internal app out of AI search & training ---
+User-agent: GPTBot
+Disallow: /app/
+
+User-agent: OAI-SearchBot
+Disallow: /app/
+
+User-agent: ChatGPT-User
+Disallow: /app/
+
+User-agent: ClaudeBot
+Disallow: /app/
+
+User-agent: Claude-Web
+Disallow: /app/
+
+User-agent: anthropic-ai
+Disallow: /app/
+
+User-agent: Google-Extended
+Disallow: /app/
+
+User-agent: PerplexityBot
+Disallow: /app/
+
+User-agent: Perplexity-User
+Disallow: /app/
+
+User-agent: CCBot
+Disallow: /app/
+
+User-agent: Applebot-Extended
+Disallow: /app/
+
+User-agent: Bytespider
+Disallow: /app/
+
+User-agent: Amazonbot
+Disallow: /app/
+
+User-agent: Meta-ExternalAgent
+Disallow: /app/
+
+User-agent: cohere-ai
+Disallow: /app/
+
+User-agent: Diffbot
+Disallow: /app/
 
 Sitemap: https://shreevishwakarmawoodcraft.com/sitemap.xml
