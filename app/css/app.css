@@ -208,3 +208,14 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   box-shadow:var(--shadow);cursor:pointer;transition:transform .12s, background .15s}
 .back-btn:hover{background:var(--bg)}
 .back-btn:active{transform:scale(.94)}
+
+/* price list selection */
+.pl-toolbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.9rem}
+.pl-selall{display:flex;align-items:center;gap:.5rem;font-weight:600;color:var(--navy);font-size:.9rem;cursor:pointer}
+.pl-selall input{width:20px;height:20px;accent-color:var(--gold)}
+.pl-count{font-size:.82rem}
+.pl-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem;cursor:pointer}
+.pl-head input{width:20px;height:20px;accent-color:var(--gold);flex:none}
+.pl-head h3{margin:0}
+.pl-group{transition:opacity .15s ease}
+.pl-group:has(.pl-sel:not(:checked)){opacity:.45}

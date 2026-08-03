@@ -1,11 +1,12 @@
 // Service worker: cache-first app shell with runtime caching + offline nav fallback.
-const CACHE = "wcbilling-v3";
+const CACHE = "wcbilling-v4";
 const ASSETS = [
   "./", "./index.html", "./css/app.css", "./manifest.webmanifest",
   "./js/app.js", "./js/ui.js", "./js/store.js", "./js/totals.js",
   "./js/products.js", "./js/builder.js", "./js/docs.js", "./js/pricelist.js",
   "./js/history.js", "./js/pdf.js",
   "./vendor/jspdf.umd.min.js", "./vendor/jspdf.plugin.autotable.min.js",
+  "./vendor/fonts/HindVadodara-Regular.ttf", "./vendor/fonts/HindVadodara-SemiBold.ttf",
   "./icons/icon-maskable.svg",
   "../favicon.svg", "../assets/brand/logo.webp", "../assets/brand/logo.png",
 ];
