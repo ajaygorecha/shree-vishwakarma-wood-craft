@@ -6,30 +6,31 @@ import { lineAmount, computeTotals } from "./totals.js";
 function lineHTML(products){
   const opts = products.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
   return `<div class="line">
-    <div class="line-main">
-      <select class="l-product"><option value="">Select product…</option>${opts}</select>
-      <div class="line-controls">
-        <select class="l-size" aria-label="Size"></select>
-        <select class="l-grade" aria-label="Grade" hidden></select>
-        <input class="qty" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="Quantity">
-      </div>
+    <div class="line-top">
+      <div class="select-wrap grow"><select class="l-product" aria-label="Product"><option value="">Select product…</option>${opts}</select></div>
+      <button class="rm-line" aria-label="Remove item"><i class="ri-delete-bin-line"></i></button>
     </div>
-    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.3rem">
-      <span class="amount">₹0</span>
-      <button class="rm-line" aria-label="Remove item"><i class="ri-close-line"></i></button>
+    <div class="line-grid" hidden>
+      <label class="lc"><span>Size</span><div class="select-wrap"><select class="l-size"></select></div></label>
+      <label class="lc grade-wrap" hidden><span>Grade</span><div class="select-wrap"><select class="l-grade"></select></div></label>
+      <label class="lc lc-qty"><span>Qty</span><input class="qty" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+      <div class="lc lc-amount"><span>Amount</span><b class="amount">₹0</b></div>
     </div>
   </div>`;
 }
 
 function populateSize(lineEl, p){
-  const sizeSel = $(".l-size", lineEl);
-  sizeSel.innerHTML = p ? p.sizes.map(s => `<option value="${esc(s.label)}">${esc(s.label)}</option>`).join("") : "";
+  const grid = $(".line-grid", lineEl);
+  grid.hidden = !p;
+  if(!p) return;
+  $(".l-size", lineEl).innerHTML = p.sizes.map(s => `<option value="${esc(s.label)}">${esc(s.label)}</option>`).join("");
+  const gradeWrap = $(".grade-wrap", lineEl);
   const gradeSel = $(".l-grade", lineEl);
-  if(p && p.hasGrade){
-    gradeSel.hidden = false;
+  if(p.hasGrade){
+    gradeWrap.hidden = false;
     gradeSel.innerHTML = `<option value="A">Grade A</option><option value="B">Grade B</option>`;
   }else{
-    gradeSel.hidden = true;
+    gradeWrap.hidden = true;
     gradeSel.innerHTML = "";
   }
 }
@@ -39,8 +40,7 @@ function lineData(lineEl, products){
   if(!p) return null;
   const sizeLabel = $(".l-size", lineEl).value;
   const size = p.sizes.find(s => s.label === sizeLabel);
-  const gradeSel = $(".l-grade", lineEl);
-  const grade = (p.hasGrade && !gradeSel.hidden) ? gradeSel.value : null;
+  const grade = p.hasGrade ? $(".l-grade", lineEl).value : null;
   const qty = Number($(".qty", lineEl).value) || 0;
   const unitPrice = size ? (grade === "B" ? (size.priceB ?? size.priceA) : size.priceA) : 0;
   return { productId:p.id, productName:p.name, sizeLabel, grade, qty, unitPrice, amount: lineAmount(qty, unitPrice) };
@@ -67,7 +67,7 @@ export function mountBuilder(el, opts = {}){
     <div class="totals">
       <div class="discount-row">
         <span style="font-weight:600;color:var(--navy)">Discount</span>
-        <select class="d-mode"><option value="amount">₹</option><option value="percent">%</option></select>
+        <div class="select-wrap d-mode-wrap"><select class="d-mode"><option value="amount">₹</option><option value="percent">%</option></select></div>
         <input class="d-value" type="number" inputmode="decimal" min="0" step="0.01" value="0">
       </div>
       <div class="trow"><span>Subtotal</span><span class="t-sub">₹0</span></div>
