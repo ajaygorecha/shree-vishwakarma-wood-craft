@@ -4,7 +4,8 @@ import { lineAmount, computeTotals } from "../app/js/totals.js";
 
 test("lineAmount multiplies and rounds to 2dp", () => {
   assert.equal(lineAmount(2, 5.5), 11);
-  assert.equal(lineAmount(3, 12.333), 36.999);
+  assert.equal(lineAmount(3, 12.5), 37.5);
+  assert.equal(lineAmount(3, 12.333), 37); // 36.999 rounds to 2dp → 37
 });
 
 test("subtotal sums line amounts", () => {
