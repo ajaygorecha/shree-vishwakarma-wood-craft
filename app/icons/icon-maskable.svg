@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Wood Craft Billing">
+  <rect width="512" height="512" fill="#0B1F3C"/>
+  <g transform="translate(76,76) scale(5.625)">
+    <circle cx="32" cy="32" r="30" fill="#0B1F3C" stroke="#E6B24C" stroke-width="3"/>
+    <g fill="#C89B6F">
+      <rect x="19.5" y="15" width="10.5" height="34" rx="2.5"/>
+      <rect x="34" y="15" width="10.5" height="34" rx="2.5"/>
+    </g>
+    <g fill="#0B1F3C">
+      <rect x="22.5" y="27" width="4.5" height="10" rx="2.25"/>
+      <rect x="37" y="27" width="4.5" height="10" rx="2.25"/>
+    </g>
+  </g>
+</svg>
