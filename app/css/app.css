@@ -130,3 +130,13 @@ a{color:inherit;text-decoration:none}
 .badge-est{background:#eef3fb;color:var(--navy)}
 .badge-inv{background:#fbf1dd;color:var(--gold-600)}
 .type-badge{font-size:.66rem;font-weight:700;padding:.15rem .45rem;border-radius:6px;text-transform:uppercase}
+
+/* products list rows (compact) */
+.prod-row{display:flex;align-items:center;gap:.8rem;padding:.85rem 1rem}
+.prod-info{flex:1;min-width:0}
+.prod-name{font-weight:600;color:var(--navy);display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.prod-name .chip{padding:.12rem .45rem;font-size:.66rem}
+.prod-name .chip.lock i{margin:0}
+.prod-sum{font-size:.82rem;margin-top:.15rem}
+.prod-actions{display:flex;gap:.4rem;align-items:center;flex:none}
+.prod-actions .edit-prod{white-space:nowrap}
