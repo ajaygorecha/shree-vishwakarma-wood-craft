@@ -58,16 +58,21 @@ function renderList(el){
 }
 
 // ---------- editor view ----------
-function priceField(cls, val){
-  return `<div class="price-field"><span class="cur">₹</span>
-    <input class="${cls}" type="number" inputmode="decimal" step="0.01" min="0" value="${val ?? ""}" placeholder="0"></div>`;
+function priceField(cls, val, label){
+  return `<label class="pf"><span>${label}</span>
+    <div class="price-field"><span class="cur">₹</span>
+    <input class="${cls}" type="number" inputmode="decimal" step="0.01" min="0" value="${val ?? ""}" placeholder="0"></div></label>`;
 }
 function sizeRowHTML(hasGrade, s = { label:"", priceA:"", priceB:"" }){
   return `<div class="size-row">
-    <input class="grow s-label" value="${esc(s.label)}" placeholder="e.g. 12x5">
-    ${priceField("s-a", s.priceA)}
-    ${hasGrade ? priceField("s-b", s.priceB) : ""}
-    <button class="icon-x remove-size" aria-label="Remove size"><i class="ri-close-line"></i></button>
+    <div class="sr-top">
+      <input class="s-label" value="${esc(s.label)}" placeholder="Size — e.g. 12x5">
+      <button class="icon-x remove-size" aria-label="Remove size"><i class="ri-close-line"></i></button>
+    </div>
+    <div class="sr-prices">
+      ${priceField("s-a", s.priceA, hasGrade ? "Grade A" : "Price")}
+      ${hasGrade ? priceField("s-b", s.priceB, "Grade B") : ""}
+    </div>
   </div>`;
 }
 
@@ -81,12 +86,6 @@ function editorBodyHTML(p){
     </div>
     <label class="grade-toggle-row"><input type="checkbox" class="p-grade" ${p.hasGrade ? "checked" : ""}><span>Two grades (A / B)</span></label>
     <div class="size-table">
-      <div class="size-head">
-        <span class="grow">Size</span>
-        <span class="price-col-label">${p.hasGrade ? "Grade A" : "Price"}</span>
-        ${p.hasGrade ? '<span class="price-col-label">Grade B</span>' : ""}
-        <span class="x-col"></span>
-      </div>
       <div class="size-rows">${p.sizes.map(s => sizeRowHTML(p.hasGrade, s)).join("")}</div>
     </div>
     <button class="btn btn-ghost btn-sm add-size" style="margin-top:.7rem"><i class="ri-add-line"></i>Add size</button>`;
