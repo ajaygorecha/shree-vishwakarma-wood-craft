@@ -58,31 +58,38 @@ function renderList(el){
 }
 
 // ---------- editor view ----------
+function priceField(cls, val){
+  return `<div class="price-field"><span class="cur">₹</span>
+    <input class="${cls}" type="number" inputmode="decimal" step="0.01" min="0" value="${val ?? ""}" placeholder="0"></div>`;
+}
 function sizeRowHTML(hasGrade, s = { label:"", priceA:"", priceB:"" }){
-  return `<div class="row size-row" style="margin-top:.4rem">
+  return `<div class="size-row">
     <input class="grow s-label" value="${esc(s.label)}" placeholder="e.g. 12x5">
-    <input class="pcol s-a" type="number" inputmode="decimal" step="0.01" min="0" value="${s.priceA ?? ""}" placeholder="0">
-    ${hasGrade ? `<input class="pcol s-b" type="number" inputmode="decimal" step="0.01" min="0" value="${s.priceB ?? ""}" placeholder="0">` : ""}
-    <button class="btn-icon btn-danger remove-size" aria-label="Remove size"><i class="ri-close-line"></i></button>
+    ${priceField("s-a", s.priceA)}
+    ${hasGrade ? priceField("s-b", s.priceB) : ""}
+    <button class="icon-x remove-size" aria-label="Remove size"><i class="ri-close-line"></i></button>
   </div>`;
 }
 
 function editorBodyHTML(p){
-  return `<div class="row">
-      <input class="grow p-name" value="${esc(p.name)}" placeholder="Product name">
+  return `<div class="editor-top">
+      <div class="field" style="margin:0;flex:1">
+        <label>Product name</label>
+        <input class="p-name" value="${esc(p.name)}" placeholder="Product name">
+      </div>
       ${p.locked ? '<span class="chip lock"><i class="ri-lock-2-line"></i>Default</span>' : ""}
     </div>
-    <label class="grade-toggle-row"><input type="checkbox" class="p-grade" ${p.hasGrade ? "checked" : ""}> Two grades (A / B)</label>
+    <label class="grade-toggle-row"><input type="checkbox" class="p-grade" ${p.hasGrade ? "checked" : ""}><span>Two grades (A / B)</span></label>
     <div class="size-table">
-      <div class="size-head row" style="font-size:.72rem;font-weight:700;color:var(--muted)">
+      <div class="size-head">
         <span class="grow">Size</span>
-        <span class="pcol">${p.hasGrade ? "Grade A" : "Price"}</span>
-        ${p.hasGrade ? '<span class="pcol">Grade B</span>' : ""}
-        <span style="width:40px"></span>
+        <span class="price-col-label">${p.hasGrade ? "Grade A" : "Price"}</span>
+        ${p.hasGrade ? '<span class="price-col-label">Grade B</span>' : ""}
+        <span class="x-col"></span>
       </div>
       <div class="size-rows">${p.sizes.map(s => sizeRowHTML(p.hasGrade, s)).join("")}</div>
     </div>
-    <button class="btn btn-ghost btn-sm add-size" style="margin-top:.5rem"><i class="ri-add-line"></i>Add size</button>`;
+    <button class="btn btn-ghost btn-sm add-size" style="margin-top:.7rem"><i class="ri-add-line"></i>Add size</button>`;
 }
 
 function collectEditor(cardEl){
@@ -104,8 +111,8 @@ function renderEditor(el, id){
   if(!p) return renderList(el);
   el.innerHTML = `
     <div class="view-head" style="align-items:center">
-      <div class="row" style="gap:.5rem">
-        <button class="btn-icon btn-ghost" id="back-list" aria-label="Back"><i class="ri-arrow-left-line"></i></button>
+      <div class="row" style="gap:.6rem">
+        <button class="back-btn" id="back-list" aria-label="Back to products"><i class="ri-arrow-left-line"></i></button>
         <h1 style="font-size:1.3rem">Edit product</h1>
       </div>
     </div>

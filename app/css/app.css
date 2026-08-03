@@ -140,3 +140,71 @@ a{color:inherit;text-decoration:none}
 .prod-sum{font-size:.82rem;margin-top:.15rem}
 .prod-actions{display:flex;gap:.4rem;align-items:center;flex:none}
 .prod-actions .edit-prod{white-space:nowrap}
+
+/* ==================== input + editor polish ==================== */
+:root{ --price-w:104px; }
+/* kill number spinners everywhere */
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+/* unified modern input look */
+.field input,.field select,.field textarea,
+.product-card .p-name,.line select,.line input,.contact-form textarea,
+.discount-row input,.discount-row select{
+  padding:.72rem .85rem;border:1.5px solid var(--line);border-radius:12px;
+  background:var(--surface);color:var(--text);font:inherit;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+.field input::placeholder,.product-card input::placeholder,.line input::placeholder{color:#a79b8a}
+.field input:focus,.field select:focus,.field textarea:focus,
+.product-card .p-name:focus,.line select:focus,.line input:focus,
+.price-field:focus-within,.discount-row input:focus{
+  outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(230,178,76,.22);
+}
+.product-card .p-name{font-weight:600;font-size:1rem}
+
+/* editor top (name + Default badge) */
+.editor-top{display:flex;align-items:flex-end;gap:.7rem;margin-bottom:.9rem}
+
+/* nicer Default badge */
+.chip.lock{background:#fbf1dd;border:1px solid #e9d5a4;color:var(--gold-600);
+  font-weight:700;padding:.4rem .7rem;border-radius:999px;height:fit-content;white-space:nowrap}
+.chip.lock i{font-size:.9rem}
+
+/* grade toggle */
+.grade-toggle-row{display:flex;align-items:center;gap:.55rem;margin:.2rem 0 1rem;
+  font-size:.9rem;color:var(--navy);font-weight:600;cursor:pointer}
+.grade-toggle-row input{width:20px;height:20px;accent-color:var(--gold);border-radius:6px}
+
+/* size table */
+.size-table{margin-top:.2rem}
+.size-head{display:flex;align-items:center;gap:.55rem;font-size:.72rem;font-weight:700;
+  letter-spacing:.03em;text-transform:uppercase;color:var(--muted);padding:0 .1rem .3rem}
+.price-col-label{width:var(--price-w);text-align:center;flex:none}
+.x-col{width:34px;flex:none}
+.size-row{display:flex;align-items:center;gap:.55rem;margin-top:.55rem}
+.size-row .s-label{flex:1;min-width:0;padding:.68rem .8rem;border:1.5px solid var(--line);
+  border-radius:12px;background:var(--surface);font:inherit;color:var(--text);transition:border-color .15s,box-shadow .15s}
+.size-row .s-label:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(230,178,76,.22)}
+
+/* ₹ price field */
+.price-field{display:flex;align-items:center;width:var(--price-w);flex:none;
+  border:1.5px solid var(--line);border-radius:12px;background:var(--surface);padding:0 .5rem 0 .7rem;
+  transition:border-color .15s ease, box-shadow .15s ease}
+.price-field .cur{color:var(--muted);font-size:.9rem;font-weight:600}
+.price-field input{border:0;background:transparent;flex:1;min-width:0;width:100%;
+  padding:.68rem .1rem;text-align:right;font:inherit;color:var(--text)}
+.price-field input:focus{outline:none}
+
+/* remove-size soft button */
+.icon-x{width:34px;height:34px;flex:none;border:0;border-radius:10px;cursor:pointer;
+  background:transparent;color:#c05a4f;display:grid;place-items:center;font-size:1.15rem;transition:background .15s}
+.icon-x:hover{background:#fbe9e7}
+
+/* back button */
+.back-btn{width:42px;height:42px;flex:none;border:1px solid var(--line);border-radius:50%;
+  background:var(--surface);color:var(--navy);display:grid;place-items:center;font-size:1.25rem;
+  box-shadow:var(--shadow);cursor:pointer;transition:transform .12s, background .15s}
+.back-btn:hover{background:var(--bg)}
+.back-btn:active{transform:scale(.94)}
