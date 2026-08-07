@@ -33,7 +33,7 @@ function formHTML(){
   </form>`;
 }
 
-function noteKeyFor(p){ return p && p.category === "furniture" ? "lead.noteFurniture" : "lead.note"; }
+function noteKeyFor(p){ return "lead.note"; }
 
 function calcInnerHTML(p){
   const sizeRow = (p.priceModel === "perFoot" || p.priceModel === "perPiece") ? `

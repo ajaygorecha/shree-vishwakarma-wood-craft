@@ -1,21 +1,13 @@
-// Product catalog. Two categories:
-//   "furniture" — made-to-order pieces (enquiry only, no fixed price, placeholder art)
-//   "hardware"  — wooden hardware/tools with a size + price calculator
+// Product catalog — a focused 3-product woodcraft range.
+// All three are wooden hardware/tools with a size + price calculator.
+// Each has a dedicated, SEO-optimised detail page (`page`).
 export const products = [
-  // ---------- FURNITURE (enquiry only) ----------
-  { id:"table",        category:"furniture", nameKey:"prod.table.name",  descKey:"prod.table.desc",  icon:"ri-table-line",     priceModel:"enquiry", image:null, sizes:[] },
-  { id:"chair",        category:"furniture", nameKey:"prod.chair.name",  descKey:"prod.chair.desc",  icon:"ri-sofa-line",      priceModel:"enquiry", image:null, sizes:[] },
-  { id:"sofa",         category:"furniture", nameKey:"prod.sofa.name",   descKey:"prod.sofa.desc",   icon:"ri-sofa-line",      priceModel:"enquiry", image:null, sizes:[] },
-  { id:"tv-unit",      category:"furniture", nameKey:"prod.tvunit.name", descKey:"prod.tvunit.desc", icon:"ri-tv-2-line",      priceModel:"enquiry", image:null, sizes:[] },
-  { id:"bed",          category:"furniture", nameKey:"prod.bed.name",    descKey:"prod.bed.desc",    icon:"ri-hotel-bed-line", priceModel:"enquiry", image:null, sizes:[] },
-  { id:"wooden-door",  category:"furniture", nameKey:"prod.door.name",   descKey:"prod.door.desc",   icon:"ri-door-open-line", priceModel:"enquiry", image:null, sizes:[] },
-  { id:"custom",       category:"furniture", nameKey:"prod.custom.name", descKey:"prod.custom.desc", icon:"ri-magic-line",     priceModel:"enquiry", image:null, sizes:[] },
-
-  // ---------- HARDWARE / TOOLS (priced) ----------
   { id:"door-handle", category:"hardware", nameKey:"prod.doorHandle.name", descKey:"prod.doorHandle.desc",
+    page:"wooden-door-handle.html",
     image:"assets/products/wooden-door-handle/wooden-door-handle-1", priceModel:"perInch", rate:10, sizes:[] },
 
   { id:"bidding-stripe", category:"hardware", nameKey:"prod.beading.name", descKey:"prod.beading.desc",
+    page:"bidding-patti.html",
     image:"assets/products/bidding-stripe/bidding-stripe-1", priceModel:"perFoot", sizes:[
       { code:"1x0l",    full:5.50,  bGrade:3.50 },
       { code:"1lx0l",   full:7.20,  bGrade:4.80 },
@@ -26,6 +18,7 @@ export const products = [
   ]},
 
   { id:"plastering-trowel", category:"hardware", nameKey:"prod.trowel.name", descKey:"prod.trowel.desc",
+    page:"wood-plastering-trowel.html",
     image:"assets/products/wood-plastering-trowel/wood-plastering-trowel", priceModel:"perPiece", sizes:[
       { code:"12x5", price:80  }, { code:"15x5", price:100 }, { code:"18x5", price:120 },
       { code:"24x5", price:160 }, { code:"9x4",  price:60  }, { code:"9x5",  price:70  },
@@ -35,5 +28,4 @@ export const products = [
 ];
 
 export function getProduct(id){ return products.find(p=>p.id===id); }
-export const furniture = products.filter(p=>p.category==="furniture");
-export const hardware  = products.filter(p=>p.category==="hardware");
+export const hardware = products.filter(p=>p.category==="hardware");
