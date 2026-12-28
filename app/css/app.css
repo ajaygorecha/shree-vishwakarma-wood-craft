@@ -229,6 +229,8 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .line-grid .lc{flex:1 1 110px;min-width:0;display:grid;gap:.25rem}
 .line-grid .lc>span{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .line-grid .lc-qty{flex:0 0 76px}
+.line-grid .lc-piece{flex:0 1 auto}
+.line-grid .lc-piece .piece{color:var(--navy);line-height:1;padding:.65rem 0;overflow-wrap:anywhere}
 .line-grid .lc-amount{flex:0 0 auto;margin-left:auto;text-align:right;align-items:flex-end}
 .line-grid .lc-amount .amount{font-family:var(--font-display);font-size:1.2rem;color:var(--navy);line-height:1;padding:.45rem 0}
 .line .qty{width:100%;text-align:center;padding:.6rem .4rem;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font:inherit;color:var(--text)}

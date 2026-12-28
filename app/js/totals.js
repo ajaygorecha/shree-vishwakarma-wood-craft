@@ -5,6 +5,12 @@ export function lineAmount(qty, unitPrice){
   return round2((Number(qty) || 0) * (Number(unitPrice) || 0));
 }
 
+// Beading Strip is sold by the foot; everything else by the piece.
+export function soldByFeet(productId){ return productId === "beading-stripe"; }
+export function qtyText(l){ return soldByFeet(l.productId) ? `${l.qty} Feet` : String(l.qty); }
+// "No of Piece" column: quantity x rate, e.g. 10 feet at Rs 5 → "10x5"
+export function pieceText(l){ return `${Number(l.qty) || 0}x${Number(l.unitPrice) || 0}`; }
+
 // discount: { mode:"amount"|"percent", value:number }
 export function computeTotals(lines, discount){
   const subtotal = round2((lines || []).reduce((s, l) =>

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { lineAmount, computeTotals } from "../app/js/totals.js";
+import { lineAmount, computeTotals, qtyText, pieceText } from "../app/js/totals.js";
 
 test("lineAmount multiplies and rounds to 2dp", () => {
   assert.equal(lineAmount(2, 5.5), 11);
@@ -37,4 +37,14 @@ test("discount larger than subtotal clamps total to 0", () => {
 test("uses precomputed line.amount when present", () => {
   const r = computeTotals([{ amount: 11 }, { amount: 60 }], null);
   assert.equal(r.subtotal, 71);
+});
+
+test("beading strip quantity is in feet, other products are plain", () => {
+  assert.equal(qtyText({ productId:"beading-stripe", qty:2085 }), "2085 Feet");
+  assert.equal(qtyText({ productId:"door-handle", qty:5 }), "5");
+});
+
+test("pieceText prints quantity x rate", () => {
+  assert.equal(pieceText({ qty:10, unitPrice:5 }), "10x5");
+  assert.equal(pieceText({ qty:2085, unitPrice:11.8 }), "2085x11.8");
 });

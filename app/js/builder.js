@@ -1,7 +1,7 @@
 // builder.js — shared item builder + totals used by Estimate and Invoice screens.
 import * as store from "./store.js";
 import { $, $$, money, esc } from "./ui.js";
-import { lineAmount, computeTotals } from "./totals.js";
+import { lineAmount, computeTotals, soldByFeet, pieceText } from "./totals.js";
 
 function lineHTML(products){
   const opts = products.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
@@ -13,7 +13,8 @@ function lineHTML(products){
     <div class="line-grid" hidden>
       <label class="lc"><span>Size</span><div class="select-wrap"><select class="l-size"></select></div></label>
       <label class="lc grade-wrap" hidden><span>Grade</span><div class="select-wrap"><select class="l-grade"></select></div></label>
-      <label class="lc lc-qty"><span>Qty</span><input class="qty" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+      <label class="lc lc-qty"><span class="qty-label">Qty</span><input class="qty" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+      <div class="lc lc-piece"><span>No of Piece</span><b class="piece">-</b></div>
       <div class="lc lc-amount"><span>Amount</span><b class="amount">₹0</b></div>
     </div>
   </div>`;
@@ -23,6 +24,7 @@ function populateSize(lineEl, p){
   const grid = $(".line-grid", lineEl);
   grid.hidden = !p;
   if(!p) return;
+  $(".qty-label", lineEl).textContent = soldByFeet(p.id) ? "Feet" : "Qty";
   $(".l-size", lineEl).innerHTML = p.sizes.map(s => `<option value="${esc(s.label)}">${esc(s.label)}</option>`).join("");
   const gradeWrap = $(".grade-wrap", lineEl);
   const gradeSel = $(".l-grade", lineEl);
@@ -84,6 +86,7 @@ export function mountBuilder(el, opts = {}){
     $$(".line", linesEl).forEach(lineEl => {
       const d = lineData(lineEl, products);
       $(".amount", lineEl).textContent = money(d ? d.amount : 0);
+      $(".piece", lineEl).textContent = d ? pieceText(d) : "-";
       data.push(d || { amount: 0 });
     });
     const discount = { mode: $(".d-mode", el).value, value: Number($(".d-value", el).value) || 0 };

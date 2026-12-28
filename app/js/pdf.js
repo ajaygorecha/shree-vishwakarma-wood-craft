@@ -1,6 +1,8 @@
 // pdf.js — branded Price List / Estimate / Invoice PDFs (jsPDF + autotable) + share.
 // jsPDF standard fonts lack the ₹ glyph, so PDFs use "Rs." for currency.
 
+import { qtyText, pieceText } from "./totals.js";
+
 const NAVY = [11, 31, 60];
 const GOLD = [230, 178, 76];
 const INK  = [34, 34, 34];
@@ -67,7 +69,9 @@ function drawTopBand(doc, logo, meta){
     const h = 12, w = h * (logo.w / logo.h);
     try{ doc.addImage(logo.dataUrl, "JPEG", 12, 6, w, h); }catch{}
   }
-  doc.setTextColor(...NAVY); doc.setFont("Hind","bold"); doc.setFontSize(19);
+  doc.setTextColor(...NAVY); doc.setFont("Hind","bold");
+  if(meta.brandText){ doc.setFontSize(17); doc.text(meta.brandText, 12, 15.5); }
+  doc.setFontSize(19);
   doc.text(meta.title, W - 12, 15.5, { align:"right" });
   doc.setDrawColor(...GOLD); doc.setLineWidth(0.8); doc.line(0, 24, W, 24);
 }
@@ -79,9 +83,11 @@ function drawFooter(doc){
   doc.text(String(doc.internal.getCurrentPageInfo().pageNumber), W - 12, H - 8.5, { align:"right" });
 }
 
-function businessBlock(doc, settings, y){
-  doc.setTextColor(...INK); doc.setFont("Hind","bold"); doc.setFontSize(13.5);
-  doc.text(settings.businessName, 12, y);
+function businessBlock(doc, settings, y, showName = true){
+  if(showName){
+    doc.setTextColor(...INK); doc.setFont("Hind","bold"); doc.setFontSize(13.5);
+    doc.text(settings.businessName, 12, y);
+  }else y -= 5; // name is already in the top band
   doc.setFont("Hind","normal"); doc.setFontSize(10); doc.setTextColor(90,90,90);
   const addr = doc.splitTextToSize(settings.address, 110);
   doc.text(addr, 12, y + 6);
@@ -94,14 +100,15 @@ async function buildDocPDF(d, settings, isInvoice){
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ unit:"mm", format:"a4" });
   registerFonts(doc, await loadFonts());
-  const logo = await getLogo();
-  const meta = { title: isInvoice ? "INVOICE" : "ESTIMATE" };
+  // Invoices show the business name in bold text instead of the logo.
+  const logo = isInvoice ? null : await getLogo();
+  const meta = { title: isInvoice ? "INVOICE" : "ESTIMATE", brandText: isInvoice ? settings.businessName : "" };
   const W = doc.internal.pageSize.getWidth();
 
   drawTopBand(doc, logo, meta);
   drawFooter(doc);
 
-  const afterBiz = businessBlock(doc, settings, 32);
+  const afterBiz = businessBlock(doc, settings, 32, !isInvoice);
 
   doc.setTextColor(...INK); doc.setFont("Hind","bold"); doc.setFontSize(11);
   doc.text(`${isInvoice ? "Invoice" : "Estimate"} No: ${d.number}`, W - 12, 33, { align:"right" });
@@ -122,19 +129,19 @@ async function buildDocPDF(d, settings, isInvoice){
   const body = d.lines.map((l, i) => [
     i + 1, l.productName, l.sizeLabel || "-",
     l.grade ? "Grade " + l.grade : "-",
-    String(l.qty), pdfMoney(l.unitPrice), pdfMoney(l.amount),
+    qtyText(l), pdfMoney(l.unitPrice), pieceText(l), pdfMoney(l.amount),
   ]);
 
   doc.autoTable({
     startY: ty + 4,
-    head: [["#","Item","Size","Grade","Qty","Rate","Amount"]],
+    head: [["#","Item","Size","Grade","Qty","Rate","No of Piece","Amount"]],
     body,
     theme: "grid",
     headStyles: { fillColor: NAVY, textColor: 255, font:"Hind", fontStyle:"bold", fontSize: 10 },
     styles: { font:"Hind", fontSize: 10, cellPadding: 2.6, textColor: INK },
     columnStyles: {
-      0:{ cellWidth:9, halign:"center" }, 4:{ halign:"center", cellWidth:15 },
-      5:{ halign:"right", cellWidth:28 }, 6:{ halign:"right", cellWidth:30 },
+      0:{ cellWidth:9, halign:"center" }, 2:{ cellWidth:17 }, 3:{ cellWidth:19 }, 4:{ halign:"center", cellWidth:23 },
+      5:{ halign:"right", cellWidth:22 }, 6:{ halign:"center", cellWidth:27 }, 7:{ halign:"right", cellWidth:30 },
     },
     margin: { top: 30, left: 12, right: 12 },
     didDrawPage: () => { drawTopBand(doc, logo, meta); drawFooter(doc); },
