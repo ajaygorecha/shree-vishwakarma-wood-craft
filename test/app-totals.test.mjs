@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { lineAmount, computeTotals, qtyText, pieceText } from "../app/js/totals.js";
+import { lineAmount, computeTotals, qtyText, cutText, cutTotals } from "../app/js/totals.js";
 
 test("lineAmount multiplies and rounds to 2dp", () => {
   assert.equal(lineAmount(2, 5.5), 11);
@@ -44,7 +44,21 @@ test("beading strip quantity is in feet, other products are plain", () => {
   assert.equal(qtyText({ productId:"door-handle", qty:5 }), "5");
 });
 
-test("pieceText prints quantity x rate", () => {
-  assert.equal(pieceText({ qty:10, unitPrice:5 }), "10x5");
-  assert.equal(pieceText({ qty:2085, unitPrice:11.8 }), "2085x11.8");
+// Real slips from the workshop: [length, pieces] rows, then pieces / feet / rate / amount.
+const cuts = rows => rows.map(([length, pieces]) => ({ length, pieces }));
+const SLIPS = [
+  { name:"2x0ll", rows:[[8.25,10],[8,40],[7.5,20],[7.25,10],[7,60],[6.5,20]], pieces:160, feet:1175, rate:11.8, amount:13865 },
+  { name:"1lx0l", rows:[[7,110],[7.25,40],[7.5,10]], pieces:160, feet:1135, rate:5.4, amount:6129 },
+  { name:"1x0l", rows:[[5.75,10],[5.5,20],[5.25,10],[5,10],[4.75,10],[4.5,10],[4.25,10],[4,20],[3.75,20],[3.5,10],[3.25,10],[3,50]],
+    pieces:190, feet:777.5, rate:3.4, amount:2643.5 },
+  { name:"1llx0ll", rows:[[6.75,10],[7.5,10]], pieces:20, feet:142.5, rate:8, amount:1140 },
+];
+for(const s of SLIPS) test(`slip ${s.name}: pieces, feet and amount match`, () => {
+  const t = cutTotals(cuts(s.rows));
+  assert.deepEqual(t, { pieces:s.pieces, feet:s.feet });
+  assert.equal(lineAmount(t.feet, s.rate), s.amount);
+});
+
+test("cutText prints length x pieces", () => {
+  assert.equal(cutText({ length:8.25, pieces:10 }), "8.25x10");
 });

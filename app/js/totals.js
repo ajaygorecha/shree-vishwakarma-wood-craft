@@ -8,8 +8,15 @@ export function lineAmount(qty, unitPrice){
 // Beading Strip is sold by the foot; everything else by the piece.
 export function soldByFeet(productId){ return productId === "beading-stripe"; }
 export function qtyText(l){ return soldByFeet(l.productId) ? `${l.qty} Feet` : String(l.qty); }
-// "No of Piece" column: quantity x rate, e.g. 10 feet at Rs 5 → "10x5"
-export function pieceText(l){ return `${Number(l.qty) || 0}x${Number(l.unitPrice) || 0}`; }
+// Beading strips are cut to different lengths: each cut is { length (feet), pieces }.
+export function cutFeet(c){ return round2((Number(c.length) || 0) * (Number(c.pieces) || 0)); }
+export function cutText(c){ return `${Number(c.length) || 0}x${Number(c.pieces) || 0}`; }
+export function cutTotals(cuts){
+  return {
+    pieces: (cuts || []).reduce((s, c) => s + (Number(c.pieces) || 0), 0),
+    feet: round2((cuts || []).reduce((s, c) => s + cutFeet(c), 0)),
+  };
+}
 
 // discount: { mode:"amount"|"percent", value:number }
 export function computeTotals(lines, discount){

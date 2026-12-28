@@ -1,7 +1,7 @@
 // pdf.js — branded Price List / Estimate / Invoice PDFs (jsPDF + autotable) + share.
 // jsPDF standard fonts lack the ₹ glyph, so PDFs use "Rs." for currency.
 
-import { qtyText, pieceText } from "./totals.js";
+import { qtyText, cutText, cutFeet } from "./totals.js";
 
 const NAVY = [11, 31, 60];
 const GOLD = [230, 178, 76];
@@ -96,6 +96,20 @@ function businessBlock(doc, settings, y, showName = true){
 }
 
 // ---------- Estimate / Invoice ----------
+// One table row per line; a cut-to-length line gets a row per length plus a total row.
+function lineRows(l, i, hasCuts){
+  const info = [i + 1, l.productName, l.sizeLabel || "-", l.grade ? "Grade " + l.grade : "-"];
+  const money = [pdfMoney(l.unitPrice), pdfMoney(l.amount)];
+  if(!l.cuts?.length) return [[...info, ...(hasCuts ? ["-"] : []), qtyText(l), ...money]];
+  const rows = l.cuts.map((c, j) =>
+    [...(j ? ["","","",""] : info), cutText(c), `${cutFeet(c)} Feet`, "", ""]);
+  const styles = { fontStyle:"bold", fillColor:[250, 248, 245] };
+  const label = "Total" + (l.bundles ? ` (${l.bundles} ${l.bundles === 1 ? "Bundle" : "Bundles"})` : "");
+  rows.push(["", { content: label, colSpan: 3 }, `${l.pieces} Pieces`, qtyText(l), ...money]
+    .map(c => typeof c === "object" ? { ...c, styles } : { content: c, styles }));
+  return rows;
+}
+
 async function buildDocPDF(d, settings, isInvoice){
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ unit:"mm", format:"a4" });
@@ -126,28 +140,30 @@ async function buildDocPDF(d, settings, isInvoice){
     if(c.address){ const l = doc.splitTextToSize(c.address, 110); doc.text(l, 12, ty); ty += l.length * 5.4; }
   }
 
-  const body = d.lines.map((l, i) => [
-    i + 1, l.productName, l.sizeLabel || "-",
-    l.grade ? "Grade " + l.grade : "-",
-    qtyText(l), pdfMoney(l.unitPrice), pieceText(l), pdfMoney(l.amount),
-  ]);
+  const hasCuts = d.lines.some(l => l.cuts?.length);
+  const body = d.lines.flatMap((l, i) => lineRows(l, i, hasCuts));
+  const head = ["#","Item","Size","Grade", ...(hasCuts ? ["No of Piece"] : []), "Qty","Rate","Amount"];
+  const n = head.length;
 
   doc.autoTable({
     startY: ty + 4,
-    head: [["#","Item","Size","Grade","Qty","Rate","No of Piece","Amount"]],
+    head: [head],
     body,
     theme: "grid",
     headStyles: { fillColor: NAVY, textColor: 255, font:"Hind", fontStyle:"bold", fontSize: 10 },
-    styles: { font:"Hind", fontSize: 10, cellPadding: 2.6, textColor: INK },
+    styles: { font:"Hind", fontSize: 10, cellPadding: { vertical: hasCuts ? 1.7 : 2.6, horizontal: 2.6 }, textColor: INK },
     columnStyles: {
-      0:{ cellWidth:9, halign:"center" }, 2:{ cellWidth:17 }, 3:{ cellWidth:19 }, 4:{ halign:"center", cellWidth:23 },
-      5:{ halign:"right", cellWidth:22 }, 6:{ halign:"center", cellWidth:27 }, 7:{ halign:"right", cellWidth:30 },
+      0:{ cellWidth:9, halign:"center" }, 2:{ cellWidth:17 }, 3:{ cellWidth:19 },
+      ...(hasCuts ? { 4:{ halign:"center", cellWidth:27 } } : {}),
+      [n - 3]:{ halign:"center", cellWidth:25 },
+      [n - 2]:{ halign:"right", cellWidth:22 }, [n - 1]:{ halign:"right", cellWidth:30 },
     },
-    margin: { top: 30, left: 12, right: 12 },
+    margin: { top: 30, bottom: 18, left: 12, right: 12 },
+    rowPageBreak: "avoid",
     didDrawPage: () => { drawTopBand(doc, logo, meta); drawFooter(doc); },
   });
 
-  let fy = doc.lastAutoTable.finalY + 10;
+  let fy = ensureSpace(doc, doc.lastAutoTable.finalY + 10, 30, logo, meta);
   const rightX = W - 12, labelX = W - 72;
   const trow = (label, val, bold) => {
     doc.setFont("Hind", bold ? "bold" : "normal");

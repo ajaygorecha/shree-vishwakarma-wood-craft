@@ -26,10 +26,11 @@ function renderDoc(el, type){
 
   // Validate + persist (reusing one record per session). Returns the doc or null.
   function sync(){
-    const data = builder.read();
+    const { incomplete, ...data } = builder.read();
     if(isInvoice && (!data.customer.name || !data.customer.phone)){
       toast("Customer name & phone are required"); return null;
     }
+    if(incomplete){ toast("Fill length, pieces and rate for every Beading Strip row"); return null; }
     if(!data.lines.length){ toast("Add at least one item"); return null; }
     if(!currentDoc){
       currentDoc = { id: store.newDocId(), type, number: store.nextNumber(type), dateISO: new Date().toISOString() };

@@ -1,7 +1,15 @@
 // builder.js — shared item builder + totals used by Estimate and Invoice screens.
 import * as store from "./store.js";
 import { $, $$, money, esc } from "./ui.js";
-import { lineAmount, computeTotals, soldByFeet, pieceText } from "./totals.js";
+import { lineAmount, computeTotals, soldByFeet, cutFeet, cutTotals } from "./totals.js";
+
+const BLANK_CUT = `<div class="cut">
+  <input class="cut-len" type="number" inputmode="decimal" min="0" step="any" placeholder="Feet" aria-label="Length in feet">
+  <select class="cut-frac" aria-label="Fraction of a foot"><option value="0">–</option><option value="0.25">¼</option><option value="0.5">½</option><option value="0.75">¾</option></select>
+  <input class="cut-pcs" type="number" inputmode="numeric" min="1" step="1" placeholder="Pieces" aria-label="Number of pieces">
+  <b class="cut-feet">0</b>
+  <button class="rm-cut" aria-label="Remove length"><i class="ri-close-line"></i></button>
+</div>`;
 
 function lineHTML(products){
   const opts = products.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
@@ -13,18 +21,45 @@ function lineHTML(products){
     <div class="line-grid" hidden>
       <label class="lc"><span>Size</span><div class="select-wrap"><select class="l-size"></select></div></label>
       <label class="lc grade-wrap" hidden><span>Grade</span><div class="select-wrap"><select class="l-grade"></select></div></label>
-      <label class="lc lc-qty"><span class="qty-label">Qty</span><input class="qty" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
-      <div class="lc lc-piece"><span>No of Piece</span><b class="piece">-</b></div>
+      <label class="lc lc-qty"><span>Qty</span><input class="qty" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+      <label class="lc lc-rate" hidden><span>Rate / foot</span><input class="rate" type="number" inputmode="decimal" min="0" step="any"></label>
       <div class="lc lc-amount"><span>Amount</span><b class="amount">₹0</b></div>
     </div>
+    <div class="cuts" hidden>
+      <div class="cut cut-head"><span>Length</span><span></span><span>Pieces</span><span>Feet</span><span></span></div>
+      <div class="cut-rows"></div>
+      <button class="btn btn-ghost btn-sm add-cut" type="button"><i class="ri-add-line"></i>Add length</button>
+      <div class="cut-foot">
+        <span class="cut-total">0 pieces · 0 feet</span>
+        <label>Bundles <input class="bundles" type="number" inputmode="numeric" min="0" step="1" aria-label="Bundles (optional)"></label>
+      </div>
+    </div>
   </div>`;
+}
+
+function listPrice(lineEl, p){
+  const size = p.sizes.find(s => s.label === $(".l-size", lineEl).value);
+  if(!size) return 0;
+  return p.hasGrade && $(".l-grade", lineEl).value === "B" ? (size.priceB ?? size.priceA) : size.priceA;
+}
+
+function readCuts(lineEl){
+  return $$(".cut-rows .cut", lineEl).map(r => ({
+    length: (Number($(".cut-len", r).value) || 0) + Number($(".cut-frac", r).value),
+    pieces: Number($(".cut-pcs", r).value) || 0,
+  }));
 }
 
 function populateSize(lineEl, p){
   const grid = $(".line-grid", lineEl);
   grid.hidden = !p;
+  const feet = !!p && soldByFeet(p.id);
+  $(".cuts", lineEl).hidden = !feet;
+  $(".lc-rate", lineEl).hidden = !feet;
+  $(".lc-qty", lineEl).hidden = feet;
+  $(".cut-rows", lineEl).innerHTML = feet ? BLANK_CUT : "";
+  $(".bundles", lineEl).value = "";
   if(!p) return;
-  $(".qty-label", lineEl).textContent = soldByFeet(p.id) ? "Feet" : "Qty";
   $(".l-size", lineEl).innerHTML = p.sizes.map(s => `<option value="${esc(s.label)}">${esc(s.label)}</option>`).join("");
   const gradeWrap = $(".grade-wrap", lineEl);
   const gradeSel = $(".l-grade", lineEl);
@@ -35,16 +70,26 @@ function populateSize(lineEl, p){
     gradeWrap.hidden = true;
     gradeSel.innerHTML = "";
   }
+  $(".rate", lineEl).value = listPrice(lineEl, p);
 }
 
 function lineData(lineEl, products){
   const p = products.find(x => x.id === $(".l-product", lineEl).value);
   if(!p) return null;
   const sizeLabel = $(".l-size", lineEl).value;
-  const size = p.sizes.find(s => s.label === sizeLabel);
   const grade = p.hasGrade ? $(".l-grade", lineEl).value : null;
+  if(soldByFeet(p.id)){
+    const all = readCuts(lineEl);
+    const cuts = all.filter(c => c.length > 0 && c.pieces > 0);
+    // a half-filled row must never be dropped silently from a bill
+    const incomplete = !cuts.length || all.some(c => (c.length > 0) !== (c.pieces > 0));
+    const { pieces, feet } = cutTotals(cuts);
+    const unitPrice = Number($(".rate", lineEl).value) || 0;
+    return { productId:p.id, productName:p.name, sizeLabel, grade, cuts, pieces, qty: feet, unitPrice,
+      bundles: Number($(".bundles", lineEl).value) || 0, amount: lineAmount(feet, unitPrice), incomplete: incomplete || !unitPrice };
+  }
   const qty = Number($(".qty", lineEl).value) || 0;
-  const unitPrice = size ? (grade === "B" ? (size.priceB ?? size.priceA) : size.priceA) : 0;
+  const unitPrice = listPrice(lineEl, p);
   return { productId:p.id, productName:p.name, sizeLabel, grade, qty, unitPrice, amount: lineAmount(qty, unitPrice) };
 }
 
@@ -86,7 +131,11 @@ export function mountBuilder(el, opts = {}){
     $$(".line", linesEl).forEach(lineEl => {
       const d = lineData(lineEl, products);
       $(".amount", lineEl).textContent = money(d ? d.amount : 0);
-      $(".piece", lineEl).textContent = d ? pieceText(d) : "-";
+      if(d?.cuts){
+        const cuts = readCuts(lineEl);
+        $$(".cut-rows .cut", lineEl).forEach((r, i) => { $(".cut-feet", r).textContent = cutFeet(cuts[i]); });
+        $(".cut-total", lineEl).textContent = `${d.pieces} pieces · ${d.qty} feet`;
+      }
       data.push(d || { amount: 0 });
     });
     const discount = { mode: $(".d-mode", el).value, value: Number($(".d-value", el).value) || 0 };
@@ -104,11 +153,20 @@ export function mountBuilder(el, opts = {}){
     const lineEl = e.target.closest(".line");
     if(e.target.classList.contains("l-product")){
       populateSize(lineEl, products.find(p => p.id === e.target.value));
+    }else if(e.target.matches(".l-size, .l-grade")){
+      $(".rate", lineEl).value = listPrice(lineEl, products.find(p => p.id === $(".l-product", lineEl).value));
     }
     recompute();
   });
-  linesEl.addEventListener("input", (e)=>{ if(e.target.classList.contains("qty")) recompute(); });
+  linesEl.addEventListener("input", (e)=>{ if(e.target.matches("input")) recompute(); });
   linesEl.addEventListener("click", (e)=>{
+    const lineEl = e.target.closest(".line");
+    if(e.target.closest(".add-cut")){
+      const rows = $(".cut-rows", lineEl);
+      rows.insertAdjacentHTML("beforeend", BLANK_CUT);
+      $(".cut-len", rows.lastElementChild).focus();
+    }
+    if(e.target.closest(".rm-cut")){ e.target.closest(".cut").remove(); recompute(); }
     if(e.target.closest(".rm-line")){ e.target.closest(".line").remove(); recompute(); }
   });
   $(".d-mode", el).addEventListener("change", recompute);
@@ -120,7 +178,10 @@ export function mountBuilder(el, opts = {}){
 
   return {
     read(){
-      const lines = $$(".line", linesEl).map(l => lineData(l, products)).filter(d => d && d.sizeLabel && d.qty > 0);
+      const all = $$(".line", linesEl).map(l => lineData(l, products));
+      const incomplete = all.some(d => d?.incomplete);
+      all.forEach(d => { if(d) delete d.incomplete; });
+      const lines = all.filter(d => d && d.sizeLabel && d.qty > 0);
       const discount = { mode: $(".d-mode", el).value, value: Number($(".d-value", el).value) || 0 };
       const totals = computeTotals(lines, discount);
       return {
@@ -129,7 +190,7 @@ export function mountBuilder(el, opts = {}){
           phone: $(".c-phone", el).value.trim(),
           address: $(".c-address", el).value.trim(),
         },
-        lines, discount, ...totals,
+        lines, discount, incomplete, ...totals,
       };
     }
   };
