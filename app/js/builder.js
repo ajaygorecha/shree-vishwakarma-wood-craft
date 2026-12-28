@@ -108,12 +108,10 @@ export function mountBuilder(el, opts = {}){
       <div class="field" style="margin-bottom:0"><label>Address <span class="muted" style="font-weight:400">(optional)</span></label><textarea class="c-address" rows="2"></textarea></div>
     </div>
     <div class="card">
-      <div class="row" style="justify-content:space-between;margin-bottom:.6rem">
-        <h3 style="font-size:1rem">Items</h3>
-        <button class="btn btn-ghost btn-sm add-line"><i class="ri-add-line"></i>Add item</button>
-      </div>
+      <h3 style="font-size:1rem;margin-bottom:.6rem">Items</h3>
       <div class="lines"></div>
       <p class="empty-lines muted" style="text-align:center;padding:.8rem;font-size:.9rem">No items yet — tap “Add item”.</p>
+      <button class="btn btn-ghost add-line" style="width:100%"><i class="ri-add-line"></i>Add item</button>
     </div>
     <div class="totals">
       <div class="discount-row">
@@ -154,6 +152,7 @@ export function mountBuilder(el, opts = {}){
     linesEl.insertAdjacentHTML("beforeend", lineHTML(products));
     if(prev) copyChoices(prev, linesEl.lastElementChild, products);
     recompute();
+    linesEl.lastElementChild.scrollIntoView({ block:"center" }); // keeps this button in reach
   });
   linesEl.addEventListener("change", (e)=>{
     const lineEl = e.target.closest(".line");
