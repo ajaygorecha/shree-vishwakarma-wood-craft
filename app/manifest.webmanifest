@@ -2,15 +2,15 @@
   "name": "Shree Vishwakarma Wood Craft — Billing",
   "short_name": "WC Billing",
   "description": "Estimate, invoice and price-list generator for wooden products.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/app",
+  "scope": "/app",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#FAF8F5",
   "theme_color": "#0B1F3C",
   "lang": "en",
   "icons": [
-    { "src": "../favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/app/icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
   ]
 }

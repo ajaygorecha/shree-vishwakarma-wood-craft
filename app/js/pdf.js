@@ -17,8 +17,8 @@ async function loadFonts(){
     return btoa(bin);
   };
   fontData = {
-    regular: await toB64("vendor/fonts/HindVadodara-Regular.ttf"),
-    bold:    await toB64("vendor/fonts/HindVadodara-SemiBold.ttf"),
+    regular: await toB64("/app/vendor/fonts/HindVadodara-Regular.ttf"),
+    bold:    await toB64("/app/vendor/fonts/HindVadodara-SemiBold.ttf"),
   };
   return fontData;
 }
@@ -39,7 +39,7 @@ async function getLogo(){
       const i = new Image();
       i.onload = () => res(i);
       i.onerror = rej;
-      i.src = "../assets/brand/logo.png";
+      i.src = "/assets/brand/logo.png";
     });
     const w = 340, h = Math.round(w * img.naturalHeight / img.naturalWidth);
     const c = document.createElement("canvas");

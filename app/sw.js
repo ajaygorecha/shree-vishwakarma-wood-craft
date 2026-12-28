@@ -1,21 +1,21 @@
 // Service worker: cache-first app shell with runtime caching + offline nav fallback.
-const CACHE = "wcbilling-v7";
+const CACHE = "wcbilling-v8";
 const ASSETS = [
-  "./", "./index.html", "./css/app.css", "./manifest.webmanifest",
-  "./js/app.js", "./js/ui.js", "./js/store.js", "./js/totals.js",
-  "./js/products.js", "./js/builder.js", "./js/docs.js", "./js/pricelist.js",
-  "./js/history.js", "./js/pdf.js",
-  "./vendor/jspdf.umd.min.js", "./vendor/jspdf.plugin.autotable.min.js",
-  "./vendor/fonts/HindVadodara-Regular.ttf", "./vendor/fonts/HindVadodara-SemiBold.ttf",
-  "./icons/icon-maskable.svg",
-  "../favicon.svg", "../assets/brand/logo.webp", "../assets/brand/logo.png",
+  "/app", "/app/css/app.css", "/app/manifest.webmanifest",
+  "/app/js/app.js", "/app/js/ui.js", "/app/js/store.js", "/app/js/totals.js",
+  "/app/js/products.js", "/app/js/builder.js", "/app/js/docs.js", "/app/js/pricelist.js",
+  "/app/js/history.js", "/app/js/pdf.js",
+  "/app/vendor/jspdf.umd.min.js", "/app/vendor/jspdf.plugin.autotable.min.js",
+  "/app/vendor/fonts/HindVadodara-Regular.ttf", "/app/vendor/fonts/HindVadodara-SemiBold.ttf",
+  "/app/icons/icon-maskable.svg",
+  "/favicon.svg", "/assets/brand/logo.webp", "/assets/brand/logo.png",
 ];
 
 self.addEventListener("install", e=>{
   e.waitUntil((async()=>{
     const cache = await caches.open(CACHE);
     // allSettled so a missing/optional file never breaks install
-    await Promise.allSettled(ASSETS.map(u => cache.add(u)));
+    await Promise.allSettled(ASSETS.map(u => cache.add(new Request(u, { cache: "reload" }))));
     self.skipWaiting();
   })());
 });
@@ -43,7 +43,7 @@ self.addEventListener("fetch", e=>{
       }
       return res;
     }catch(err){
-      if(req.mode === "navigate") return caches.match("./index.html");
+      if(req.mode === "navigate") return caches.match("/app");
       throw err;
     }
   })());
