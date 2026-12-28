@@ -68,6 +68,16 @@ function populateSize(lineEl, p){
   $(".rate", lineEl).value = listPrice(lineEl, p);
 }
 
+// New items start with the choices of the item above; only length / pieces / qty are left to type.
+function copyChoices(from, to, products){
+  const p = products.find(x => x.id === $(".l-product", from).value);
+  if(!p) return;
+  $(".l-product", to).value = p.id;
+  populateSize(to, p);
+  for(const sel of [".l-size", ".l-grade", ".rate"]) $(sel, to).value = $(sel, from).value;
+  $(soldByFeet(p.id) ? ".cut-len" : ".qty", to).focus();
+}
+
 function lineData(lineEl, products){
   const p = products.find(x => x.id === $(".l-product", lineEl).value);
   if(!p) return null;
@@ -140,7 +150,9 @@ export function mountBuilder(el, opts = {}){
   }
 
   $(".add-line", el).addEventListener("click", ()=>{
+    const prev = linesEl.lastElementChild;
     linesEl.insertAdjacentHTML("beforeend", lineHTML(products));
+    if(prev) copyChoices(prev, linesEl.lastElementChild, products);
     recompute();
   });
   linesEl.addEventListener("change", (e)=>{
