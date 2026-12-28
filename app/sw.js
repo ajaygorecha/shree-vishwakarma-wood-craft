@@ -1,5 +1,5 @@
 // Service worker: cache-first app shell with runtime caching + offline nav fallback.
-const CACHE = "wcbilling-v10";
+const CACHE = "wcbilling-v11";
 const ASSETS = [
   "/app", "/app/css/app.css", "/app/manifest.webmanifest",
   "/app/js/app.js", "/app/js/ui.js", "/app/js/store.js", "/app/js/totals.js",
@@ -35,7 +35,9 @@ self.addEventListener("fetch", e=>{
     const cached = await caches.match(req);
     if(cached) return cached;
     try{
-      const res = await fetch(req);
+      // revalidate app files so an old browser-cached copy is never mixed in
+      const isApp = new URL(req.url).pathname.startsWith("/app") && req.url.startsWith(self.location.origin);
+      const res = await fetch(req, isApp ? { cache: "no-cache" } : undefined);
       if(res && res.status === 200 &&
          (req.url.startsWith(self.location.origin) || /jsdelivr|gstatic|googleapis/.test(req.url))){
         const cache = await caches.open(CACHE);

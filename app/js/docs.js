@@ -67,6 +67,6 @@ async function generate(doc, share){
     else pdf.downloadPDF(blob, name);
   }catch(err){
     console.error(err);
-    toast("PDF module not ready");
+    toast("Couldn't create the PDF. Refresh the page and try again.");
   }
 }

@@ -64,5 +64,5 @@ async function generate(el, share){
     const blob = await pdf.priceListPDF(products, store.getSettings());
     const name = "Price-List.pdf";
     if(share) await pdf.sharePDF(blob, name); else pdf.downloadPDF(blob, name);
-  }catch(err){ console.error(err); toast("PDF module not ready"); }
+  }catch(err){ console.error(err); toast("Couldn't create the PDF. Refresh the page and try again."); }
 }

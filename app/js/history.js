@@ -49,5 +49,5 @@ async function generate(doc, share){
     const blob = await (doc.type === "invoice" ? pdf.invoicePDF(doc, settings) : pdf.estimatePDF(doc, settings));
     const name = pdf.pdfFilename(doc);
     if(share) await pdf.sharePDF(blob, name); else pdf.downloadPDF(blob, name);
-  }catch(err){ console.error(err); toast("PDF module not ready"); }
+  }catch(err){ console.error(err); toast("Couldn't create the PDF. Refresh the page and try again."); }
 }

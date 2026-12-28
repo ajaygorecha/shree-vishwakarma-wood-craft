@@ -7,6 +7,11 @@ const ROUTES = {
   history:   { file: "./history.js",   fn: "render" },
 };
 
+// Load every screen (and the PDF code) up front, so an update that lands while the
+// page is open can never mix old and new files.
+const preload = Promise.allSettled(
+  [...new Set(Object.values(ROUTES).map(r => r.file)), "./pdf.js"].map(f => import(f)));
+
 function placeholder(el, view){
   el.innerHTML = `<div class="placeholder"><i class="ri-tools-line"></i>
     <p>“${view}” screen — coming up.</p></div>`;
@@ -53,10 +58,17 @@ function initInstall(){
 }
 
 function initSW(){
-  if("serviceWorker" in navigator){
-    window.addEventListener("load", ()=>
-      navigator.serviceWorker.register("/app/sw.js", { scope: "/app" }).catch(()=>{}));
+  if(!("serviceWorker" in navigator)) return;
+  // Updated while open: offer a refresh instead of reloading over a half-typed bill.
+  if(navigator.serviceWorker.controller){
+    navigator.serviceWorker.addEventListener("controllerchange", ()=>{
+      const btn = document.getElementById("update-btn");
+      btn.hidden = false;
+      btn.addEventListener("click", ()=> location.reload());
+    }, { once:true });
   }
+  preload.then(()=>
+    navigator.serviceWorker.register("/app/sw.js", { scope: "/app" }).catch(()=>{}));
 }
 
 window.addEventListener("hashchange", route);
