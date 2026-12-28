@@ -16,7 +16,7 @@ const GU = {
   "Customer":"ગ્રાહક", "(optional)":"(વૈકલ્પિક)", "Name":"નામ", "Name *":"નામ *", "Phone":"ફોન", "Phone *":"ફોન *", "Address":"સરનામું",
   "Items":"આઇટમ", "No items yet — tap “Add item”.":"હજી કોઈ આઇટમ નથી — “આઇટમ ઉમેરો” દબાવો.",
   "Select product…":"પ્રોડક્ટ પસંદ કરો…", "Product":"પ્રોડક્ટ", "Size":"સાઇઝ", "Grade":"ગ્રેડ", "Grade A":"ગ્રેડ A", "Grade B":"ગ્રેડ B",
-  "Qty":"નંગ", "Rate / foot":"ભાવ / ફૂટ", "Amount":"રકમ", "Length":"લંબાઈ", "Pieces":"નંગ", "Feet":"ફૂટ", "Bundles":"બંડલ",
+  "Qty":"નંગ", "Rate / foot":"ભાવ (ફૂટ પ્રમાણે)", "Amount":"રકમ", "Length":"લંબાઈ", "Pieces":"નંગ", "Feet":"ફૂટ", "Bundles":"બંડલ",
   "Discount":"ડિસ્કાઉન્ટ", "Subtotal":"પેટા સરવાળો", "Total":"કુલ",
   "Remove item":"આઇટમ કાઢો", "Remove length":"લંબાઈ કાઢો", "Remove size":"સાઇઝ કાઢો", "Length in feet":"લંબાઈ (ફૂટ)",
   "Fraction of a foot":"પા, અડધો કે પોણો ફૂટ", "Number of pieces":"કેટલા નંગ", "Bundles (optional)":"બંડલ (વૈકલ્પિક)",

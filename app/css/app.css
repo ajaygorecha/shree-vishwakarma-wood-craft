@@ -229,7 +229,7 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .line-grid .lc{flex:1 1 110px;min-width:0;display:grid;gap:.25rem}
 .line-grid .lc>span{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .line-grid .lc-qty{flex:0 0 76px}
-.line-grid .lc-rate{flex:0 0 96px}
+.line-grid .lc-rate{flex:0 0 120px}
 .line .rate,.cut input,.cut select,.bundles{width:100%;min-width:0;text-align:center;padding:.6rem .3rem;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font:inherit;color:var(--text)}
 .line .rate:focus,.cut input:focus,.cut select:focus,.bundles:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(230,178,76,.22)}
 .cuts{margin-top:.8rem;padding-top:.7rem;border-top:1px dashed var(--line)}
