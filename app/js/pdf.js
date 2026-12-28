@@ -1,7 +1,7 @@
 // pdf.js — branded Price List / Estimate / Invoice PDFs (jsPDF + autotable) + share.
 // jsPDF standard fonts lack the ₹ glyph, so PDFs use "Rs." for currency.
 
-import { qtyText, cutText, cutFeet, cutAmounts } from "./totals.js";
+import { soldByFeet, biddingTable } from "./totals.js";
 
 const NAVY = [11, 31, 60];
 const GOLD = [230, 178, 76];
@@ -96,17 +96,8 @@ function businessBlock(doc, settings, y, showName = true){
 }
 
 // ---------- Estimate / Invoice ----------
-// One table row per line; a cut-to-length line gets one row per length.
-function lineRows(l, i, hasCuts){
-  const name = l.productName + (l.bundles ? `\n${l.bundles} ${l.bundles === 1 ? "Bundle" : "Bundles"}` : "");
-  const info = [i + 1, name, l.sizeLabel || "-", l.grade ? "Grade " + l.grade : "-"];
-  if(!l.cuts?.length) return [[...info, ...(hasCuts ? ["-"] : []), qtyText(l), pdfMoney(l.unitPrice), pdfMoney(l.amount)]];
-  const amounts = cutAmounts(l);
-  return l.cuts.map((c, j) => [
-    ...(j ? ["","","",""] : info),
-    cutText(c), `${cutFeet(c)} Feet`, pdfMoney(l.unitPrice), pdfMoney(amounts[j]),
-  ]);
-}
+const TOTAL_STYLE = { fontStyle:"bold", fillColor:GOLD, textColor:NAVY, fontSize:11 };
+const totalRow = cells => cells.map(content => ({ content, styles: TOTAL_STYLE }));
 
 async function buildDocPDF(d, settings, isInvoice){
   const { jsPDF } = window.jspdf;
@@ -138,41 +129,62 @@ async function buildDocPDF(d, settings, isInvoice){
     if(c.address){ const l = doc.splitTextToSize(c.address, 110); doc.text(l, 12, ty); ty += l.length * 5.4; }
   }
 
-  const hasCuts = d.lines.some(l => l.cuts?.length);
-  const body = d.lines.flatMap((l, i) => lineRows(l, i, hasCuts));
-  const head = ["#","Item","Size","Grade", ...(hasCuts ? ["No of Piece"] : []), "Qty","Rate","Amount"];
-  const n = head.length;
+  // Beading strips get their own table (one row per length); other products follow in a plain one.
+  const bidding = d.lines.filter(l => soldByFeet(l.productId));
+  const others = d.lines.filter(l => !soldByFeet(l.productId));
+  const table = (startY, head, body, columnStyles) => {
+    doc.autoTable({
+      startY, head: [head], body, columnStyles,
+      theme: "grid",
+      headStyles: { fillColor: NAVY, textColor: 255, font:"Hind", fontStyle:"bold", fontSize: 10 },
+      styles: { font:"Hind", fontSize: 10, cellPadding: { vertical: 1.9, horizontal: 2.6 }, textColor: INK },
+      margin: { top: 30, bottom: 18, left: 12, right: 12 },
+      rowPageBreak: "avoid",
+      didParseCell: h => { // headings line up with their columns
+        if(h.section === "head") h.cell.styles.halign = columnStyles[h.column.index]?.halign || "left";
+      },
+      didDrawPage: () => { drawTopBand(doc, logo, meta); drawFooter(doc); },
+    });
+    return doc.lastAutoTable.finalY;
+  };
 
-  doc.autoTable({
-    startY: ty + 4,
-    head: [head],
-    body,
-    theme: "grid",
-    headStyles: { fillColor: NAVY, textColor: 255, font:"Hind", fontStyle:"bold", fontSize: 10 },
-    styles: { font:"Hind", fontSize: 10, cellPadding: { vertical: hasCuts ? 1.7 : 2.6, horizontal: 2.6 }, textColor: INK },
-    columnStyles: {
-      0:{ cellWidth:9, halign:"center" }, 2:{ cellWidth:17 }, 3:{ cellWidth:19 },
-      ...(hasCuts ? { 4:{ halign:"center", cellWidth:27 } } : {}),
-      [n - 3]:{ halign:"center", cellWidth:25 },
-      [n - 2]:{ halign:"right", cellWidth:22 }, [n - 1]:{ halign:"right", cellWidth:30 },
-    },
-    margin: { top: 30, bottom: 18, left: 12, right: 12 },
-    rowPageBreak: "avoid",
-    didDrawPage: () => { drawTopBand(doc, logo, meta); drawFooter(doc); },
-  });
+  let y = ty + 4;
+  if(bidding.length){
+    const { rows, total } = biddingTable(bidding);
+    const body = rows.map((r, i) => [
+      i + 1, r.size + (r.bundles ? `\n${r.bundles} ${r.bundles === 1 ? "Bundle" : "Bundles"}` : ""),
+      r.length ?? "-", r.pieces ?? "-", r.feet, pdfMoney(r.rate), pdfMoney(r.amount),
+    ]);
+    body.push(totalRow(["", "Total", "", total.pieces || "-", total.feet, "", pdfMoney(total.amount)]));
+    y = table(y, ["#","Bidding","Size","Piece","Feet","Rate","Amount"], body, {
+      0:{ cellWidth:10, halign:"center" }, 2:{ halign:"center", cellWidth:24 }, 3:{ halign:"center", cellWidth:24 },
+      4:{ halign:"center", cellWidth:26 }, 5:{ halign:"right", cellWidth:27 }, 6:{ halign:"right", cellWidth:36 },
+    }) + 6;
+  }
+  if(others.length){
+    y = table(y, ["#","Item","Size","Qty","Rate","Amount"], others.map((l, i) => [
+      i + 1, l.productName + (l.grade ? ` (Grade ${l.grade})` : ""), l.sizeLabel || "-", l.qty, pdfMoney(l.unitPrice), pdfMoney(l.amount),
+    ]), {
+      0:{ cellWidth:10, halign:"center" }, 2:{ halign:"center", cellWidth:24 }, 3:{ halign:"center", cellWidth:26 },
+      4:{ halign:"right", cellWidth:27 }, 5:{ halign:"right", cellWidth:36 },
+    }) + 6;
+  }
 
-  // height below the first baseline: total bar, plus discount row / estimate note when shown
-  const needed = 5 + (d.discountAmount > 0 ? 7.6 : 0) + (isInvoice ? 0 : 8);
-  let fy = ensureSpace(doc, doc.lastAutoTable.finalY + 10, needed, logo, meta);
+  // The bidding table already ends in the total; only add one when there is more to add up.
+  const showGrand = others.length > 0 || d.discountAmount > 0;
+  const needed = (showGrand ? 5 : 0) + (d.discountAmount > 0 ? 7.6 : 0) + (isInvoice ? 0 : 8);
+  let fy = ensureSpace(doc, y + 4, needed, logo, meta);
   const rightX = W - 12, labelX = W - 72;
   const trow = (label, val, bold) => {
     doc.setFont("Hind", bold ? "bold" : "normal");
-    doc.text(label, labelX, fy); doc.text(val, rightX, fy, { align:"right" }); fy += 7.6;
+    doc.text(label, labelX, fy); doc.text(val, rightX - 2.6, fy, { align:"right" }); fy += 7.6;
   };
   doc.setFontSize(12); doc.setTextColor(...INK);
   if(d.discountAmount > 0) trow("Discount", "- " + pdfMoney(d.discountAmount));
-  doc.setFillColor(...GOLD); doc.rect(labelX - 3, fy - 5.6, (rightX - labelX) + 6, 10, "F");
-  doc.setTextColor(...NAVY); trow("Grand Total", pdfMoney(d.total), true);
+  if(showGrand){
+    doc.setFillColor(...GOLD); doc.rect(labelX - 3, fy - 5.6, rightX - labelX + 3, 8.6, "F");
+    doc.setTextColor(...NAVY); trow("Grand Total", pdfMoney(d.total), true);
+  }
 
   if(!isInvoice){
     doc.setFont("Hind","normal"); doc.setFontSize(9.5); doc.setTextColor(...MUTED);

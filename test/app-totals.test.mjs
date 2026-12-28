@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { lineAmount, computeTotals, qtyText, cutText, cutTotals, cutAmounts } from "../app/js/totals.js";
+import { lineAmount, computeTotals, cutTotals, cutAmounts, biddingTable } from "../app/js/totals.js";
 
 test("lineAmount multiplies and rounds to 2dp", () => {
   assert.equal(lineAmount(2, 5.5), 11);
@@ -39,11 +39,6 @@ test("uses precomputed line.amount when present", () => {
   assert.equal(r.subtotal, 71);
 });
 
-test("beading strip quantity is in feet, other products are plain", () => {
-  assert.equal(qtyText({ productId:"beading-stripe", qty:2085 }), "2085 Feet");
-  assert.equal(qtyText({ productId:"door-handle", qty:5 }), "5");
-});
-
 // Real slips from the workshop: [length, pieces] rows, then pieces / feet / rate / amount.
 const cuts = rows => rows.map(([length, pieces]) => ({ length, pieces }));
 const SLIPS = [
@@ -59,12 +54,22 @@ for(const s of SLIPS) test(`slip ${s.name}: pieces, feet and amount match`, () =
   assert.equal(lineAmount(t.feet, s.rate), s.amount);
 });
 
-test("cutText prints length x pieces", () => {
-  assert.equal(cutText({ length:8.25, pieces:10 }), "8.25x10");
-});
-
 test("cut amounts always add up to the line amount", () => {
   assert.deepEqual(cutAmounts({ cuts:cuts([[10,15],[5,2]]), unitPrice:10, amount:1600 }), [1500, 100]);
   const l = { cuts:cuts([[1.25,1],[1.25,1],[1.25,1]]), unitPrice:3.33, amount:12.49 };
   assert.equal(Math.round(cutAmounts(l).reduce((a, b) => a + b, 0) * 100), 1249);
+});
+
+test("biddingTable matches the hand-drawn layout", () => {
+  const line = (length, pieces) => ({ sizeLabel:"1x0l", cuts:[{ length, pieces }], unitPrice:4, amount:length * pieces * 4 });
+  const t = biddingTable([line(6.5,30), line(8,120), line(7,40)]);
+  assert.deepEqual(t.rows.map(r => [r.length, r.pieces, r.feet, r.rate, r.amount]),
+    [[6.5,30,195,4,780], [8,120,960,4,3840], [7,40,280,4,1120]]);
+  assert.deepEqual(t.total, { pieces:190, feet:1435, amount:5740 });
+});
+
+test("biddingTable still handles bills saved without lengths", () => {
+  const t = biddingTable([{ sizeLabel:"2x0ll", qty:2085, unitPrice:11.8, amount:24603 }]);
+  assert.equal(t.rows[0].length, null);
+  assert.deepEqual(t.total, { pieces:0, feet:2085, amount:24603 });
 });

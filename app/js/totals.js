@@ -7,10 +7,8 @@ export function lineAmount(qty, unitPrice){
 
 // Beading Strip is sold by the foot; everything else by the piece.
 export function soldByFeet(productId){ return productId === "beading-stripe"; }
-export function qtyText(l){ return soldByFeet(l.productId) ? `${l.qty} Feet` : String(l.qty); }
 // Beading strips are cut to different lengths: each cut is { length (feet), pieces }.
 export function cutFeet(c){ return round2((Number(c.length) || 0) * (Number(c.pieces) || 0)); }
-export function cutText(c){ return `${Number(c.length) || 0}x${Number(c.pieces) || 0}`; }
 export function cutTotals(cuts){
   return {
     pieces: (cuts || []).reduce((s, c) => s + (Number(c.pieces) || 0), 0),
@@ -24,6 +22,17 @@ export function cutAmounts(l){
   const rest = out.slice(0, -1).reduce((s, a) => s + a, 0);
   out[out.length - 1] = round2(l.amount - rest);
   return out;
+}
+
+// Bidding table for PDFs: one row per length, plus overall pieces / feet / amount.
+export function biddingTable(lines){
+  const rows = lines.flatMap(l => l.cuts?.length
+    ? cutAmounts(l).map((amount, j) => ({ size:l.sizeLabel, length:l.cuts[j].length, pieces:l.cuts[j].pieces,
+        feet:cutFeet(l.cuts[j]), rate:l.unitPrice, amount, bundles: j ? 0 : (l.bundles || 0) }))
+    // bills saved before lengths existed only know the total feet
+    : [{ size:l.sizeLabel, length:null, pieces:null, feet:l.qty, rate:l.unitPrice, amount:l.amount, bundles:0 }]);
+  const sum = k => round2(rows.reduce((s, r) => s + (r[k] || 0), 0));
+  return { rows, total: { pieces:sum("pieces"), feet:sum("feet"), amount:sum("amount") } };
 }
 
 // discount: { mode:"amount"|"percent", value:number }
