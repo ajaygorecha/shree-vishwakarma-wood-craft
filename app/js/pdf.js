@@ -161,7 +161,9 @@ async function buildDocPDF(d, settings, isInvoice){
     didDrawPage: () => { drawTopBand(doc, logo, meta); drawFooter(doc); },
   });
 
-  let fy = ensureSpace(doc, doc.lastAutoTable.finalY + 10, 30, logo, meta);
+  // height below the first baseline: total bar, plus discount row / estimate note when shown
+  const needed = 5 + (d.discountAmount > 0 ? 7.6 : 0) + (isInvoice ? 0 : 8);
+  let fy = ensureSpace(doc, doc.lastAutoTable.finalY + 10, needed, logo, meta);
   const rightX = W - 12, labelX = W - 72;
   const trow = (label, val, bold) => {
     doc.setFont("Hind", bold ? "bold" : "normal");

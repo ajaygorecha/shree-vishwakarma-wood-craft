@@ -230,18 +230,14 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .line-grid .lc>span{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .line-grid .lc-qty{flex:0 0 76px}
 .line-grid .lc-rate{flex:0 0 120px}
-.line .rate,.cut input,.cut select,.bundles{width:100%;min-width:0;text-align:center;padding:.6rem .3rem;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font:inherit;color:var(--text)}
-.line .rate:focus,.cut input:focus,.cut select:focus,.bundles:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(230,178,76,.22)}
+.line .rate,.cut input{width:100%;min-width:0;text-align:center;padding:.6rem .3rem;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font:inherit;color:var(--text)}
+.line .rate:focus,.cut input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(230,178,76,.22)}
 .cuts{margin-top:.8rem;padding-top:.7rem;border-top:1px dashed var(--line)}
 .cuts[hidden]{display:none}
-.cut{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr) 52px 28px;gap:.35rem;align-items:center;margin-bottom:.45rem}
-.cut select{appearance:none;-webkit-appearance:none;text-align-last:center;cursor:pointer}
+.cut{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 64px;gap:.55rem;align-items:center;margin-bottom:.45rem}
 .cut-head{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:center;margin-bottom:.25rem}
 .cut-feet{text-align:right;color:var(--navy);font-size:.92rem}
-.rm-cut{height:38px;border:0;background:transparent;color:#c05a4f;font-size:1.1rem;cursor:pointer;padding:0}
 .cut-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.7rem;font-weight:600;color:var(--navy)}
-.cut-foot label{display:flex;align-items:center;gap:.4rem;font-size:.85rem}
-.cut-foot .bundles{width:62px}
 .line-grid .lc-amount{flex:0 0 auto;margin-left:auto;text-align:right;align-items:flex-end}
 .line-grid .lc-amount .amount{font-family:var(--font-display);font-size:1.2rem;color:var(--navy);line-height:1;padding:.45rem 0}
 .line .qty{width:100%;text-align:center;padding:.6rem .4rem;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font:inherit;color:var(--text)}

@@ -5,10 +5,8 @@ import { lineAmount, computeTotals, soldByFeet, cutFeet, cutTotals } from "./tot
 
 const BLANK_CUT = `<div class="cut">
   <input class="cut-len" type="number" inputmode="decimal" min="0" step="any" placeholder="Feet" aria-label="Length in feet">
-  <select class="cut-frac" aria-label="Fraction of a foot"><option value="0">–</option><option value="0.25">¼</option><option value="0.5">½</option><option value="0.75">¾</option></select>
   <input class="cut-pcs" type="number" inputmode="numeric" min="1" step="1" placeholder="Pieces" aria-label="Number of pieces">
   <b class="cut-feet">0</b>
-  <button class="rm-cut" aria-label="Remove length"><i class="ri-close-line"></i></button>
 </div>`;
 
 function lineHTML(products){
@@ -26,12 +24,10 @@ function lineHTML(products){
       <div class="lc lc-amount"><span>Amount</span><b class="amount">₹0</b></div>
     </div>
     <div class="cuts" hidden>
-      <div class="cut cut-head"><span>Length</span><span></span><span>Pieces</span><span>Feet</span><span></span></div>
+      <div class="cut cut-head"><span>Length</span><span>Pieces</span><span>Feet</span></div>
       <div class="cut-rows"></div>
-      <button class="btn btn-ghost btn-sm add-cut" type="button"><i class="ri-add-line"></i>Add length</button>
       <div class="cut-foot">
         <span class="cut-total">0 pieces · 0 feet</span>
-        <label>Bundles <input class="bundles" type="number" inputmode="numeric" min="0" step="1" aria-label="Bundles (optional)"></label>
       </div>
     </div>
   </div>`;
@@ -45,7 +41,7 @@ function listPrice(lineEl, p){
 
 function readCuts(lineEl){
   return $$(".cut-rows .cut", lineEl).map(r => ({
-    length: (Number($(".cut-len", r).value) || 0) + Number($(".cut-frac", r).value),
+    length: Number($(".cut-len", r).value) || 0,
     pieces: Number($(".cut-pcs", r).value) || 0,
   }));
 }
@@ -58,7 +54,6 @@ function populateSize(lineEl, p){
   $(".lc-rate", lineEl).hidden = !feet;
   $(".lc-qty", lineEl).hidden = feet;
   $(".cut-rows", lineEl).innerHTML = feet ? BLANK_CUT : "";
-  $(".bundles", lineEl).value = "";
   if(!p) return;
   $(".l-size", lineEl).innerHTML = p.sizes.map(s => `<option value="${esc(s.label)}">${esc(s.label)}</option>`).join("");
   const gradeWrap = $(".grade-wrap", lineEl);
@@ -85,8 +80,7 @@ function lineData(lineEl, products){
     const incomplete = !cuts.length || all.some(c => (c.length > 0) !== (c.pieces > 0));
     const { pieces, feet } = cutTotals(cuts);
     const unitPrice = Number($(".rate", lineEl).value) || 0;
-    return { productId:p.id, productName:p.name, sizeLabel, grade, cuts, pieces, qty: feet, unitPrice,
-      bundles: Number($(".bundles", lineEl).value) || 0, amount: lineAmount(feet, unitPrice), incomplete: incomplete || !unitPrice };
+    return { productId:p.id, productName:p.name, sizeLabel, grade, cuts, pieces, qty: feet, unitPrice, amount: lineAmount(feet, unitPrice), incomplete: incomplete || !unitPrice };
   }
   const qty = Number($(".qty", lineEl).value) || 0;
   const unitPrice = listPrice(lineEl, p);
@@ -160,13 +154,6 @@ export function mountBuilder(el, opts = {}){
   });
   linesEl.addEventListener("input", (e)=>{ if(e.target.matches("input")) recompute(); });
   linesEl.addEventListener("click", (e)=>{
-    const lineEl = e.target.closest(".line");
-    if(e.target.closest(".add-cut")){
-      const rows = $(".cut-rows", lineEl);
-      rows.insertAdjacentHTML("beforeend", BLANK_CUT);
-      $(".cut-len", rows.lastElementChild).focus();
-    }
-    if(e.target.closest(".rm-cut")){ e.target.closest(".cut").remove(); recompute(); }
     if(e.target.closest(".rm-line")){ e.target.closest(".line").remove(); recompute(); }
   });
   $(".d-mode", el).addEventListener("change", recompute);

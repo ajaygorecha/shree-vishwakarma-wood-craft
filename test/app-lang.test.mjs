@@ -4,7 +4,7 @@ import { toGujarati } from "../app/js/lang.js";
 
 test("translates labels and number patterns, keeps surrounding space", () => {
   assert.equal(toGujarati("Name *"), "નામ *");
-  assert.equal(toGujarati(" Bundles "), " બંડલ ");
+  assert.equal(toGujarati(" Length "), " લંબાઈ ");
   assert.equal(toGujarati("160 pieces · 1175 feet"), "160 નંગ · 1175 ફૂટ");
   assert.equal(toGujarati("Delete “Wooden Door Handle”?"), "“લાકડાનું ડોર હેન્ડલ” ડિલીટ કરવું છે?");
 });

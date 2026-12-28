@@ -1,5 +1,5 @@
 // Service worker: cache-first app shell with runtime caching + offline nav fallback.
-const CACHE = "wcbilling-v13";
+const CACHE = "wcbilling-v14";
 const ASSETS = [
   "/app", "/app/css/app.css", "/app/manifest.webmanifest",
   "/app/js/app.js", "/app/js/ui.js", "/app/js/lang.js", "/app/js/store.js", "/app/js/totals.js",
