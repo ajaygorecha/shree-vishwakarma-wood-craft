@@ -1,7 +1,7 @@
 // pdf.js — branded Price List / Estimate / Invoice PDFs (jsPDF + autotable) + share.
 // jsPDF standard fonts lack the ₹ glyph, so PDFs use "Rs." for currency.
 
-import { qtyText, cutText, cutFeet } from "./totals.js";
+import { qtyText, cutText, cutFeet, cutAmounts } from "./totals.js";
 
 const NAVY = [11, 31, 60];
 const GOLD = [230, 178, 76];
@@ -96,18 +96,16 @@ function businessBlock(doc, settings, y, showName = true){
 }
 
 // ---------- Estimate / Invoice ----------
-// One table row per line; a cut-to-length line gets a row per length plus a total row.
+// One table row per line; a cut-to-length line gets one row per length.
 function lineRows(l, i, hasCuts){
-  const info = [i + 1, l.productName, l.sizeLabel || "-", l.grade ? "Grade " + l.grade : "-"];
-  const money = [pdfMoney(l.unitPrice), pdfMoney(l.amount)];
-  if(!l.cuts?.length) return [[...info, ...(hasCuts ? ["-"] : []), qtyText(l), ...money]];
-  const rows = l.cuts.map((c, j) =>
-    [...(j ? ["","","",""] : info), cutText(c), `${cutFeet(c)} Feet`, "", ""]);
-  const styles = { fontStyle:"bold", fillColor:[250, 248, 245] };
-  const label = "Total" + (l.bundles ? ` (${l.bundles} ${l.bundles === 1 ? "Bundle" : "Bundles"})` : "");
-  rows.push(["", { content: label, colSpan: 3 }, `${l.pieces} Pieces`, qtyText(l), ...money]
-    .map(c => typeof c === "object" ? { ...c, styles } : { content: c, styles }));
-  return rows;
+  const name = l.productName + (l.bundles ? `\n${l.bundles} ${l.bundles === 1 ? "Bundle" : "Bundles"}` : "");
+  const info = [i + 1, name, l.sizeLabel || "-", l.grade ? "Grade " + l.grade : "-"];
+  if(!l.cuts?.length) return [[...info, ...(hasCuts ? ["-"] : []), qtyText(l), pdfMoney(l.unitPrice), pdfMoney(l.amount)]];
+  const amounts = cutAmounts(l);
+  return l.cuts.map((c, j) => [
+    ...(j ? ["","","",""] : info),
+    cutText(c), `${cutFeet(c)} Feet`, pdfMoney(l.unitPrice), pdfMoney(amounts[j]),
+  ]);
 }
 
 async function buildDocPDF(d, settings, isInvoice){
@@ -170,7 +168,6 @@ async function buildDocPDF(d, settings, isInvoice){
     doc.text(label, labelX, fy); doc.text(val, rightX, fy, { align:"right" }); fy += 7.6;
   };
   doc.setFontSize(12); doc.setTextColor(...INK);
-  trow("Subtotal", pdfMoney(d.subtotal));
   if(d.discountAmount > 0) trow("Discount", "- " + pdfMoney(d.discountAmount));
   doc.setFillColor(...GOLD); doc.rect(labelX - 3, fy - 5.6, (rightX - labelX) + 6, 10, "F");
   doc.setTextColor(...NAVY); trow("Grand Total", pdfMoney(d.total), true);

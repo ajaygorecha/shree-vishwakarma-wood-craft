@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { lineAmount, computeTotals, qtyText, cutText, cutTotals } from "../app/js/totals.js";
+import { lineAmount, computeTotals, qtyText, cutText, cutTotals, cutAmounts } from "../app/js/totals.js";
 
 test("lineAmount multiplies and rounds to 2dp", () => {
   assert.equal(lineAmount(2, 5.5), 11);
@@ -61,4 +61,10 @@ for(const s of SLIPS) test(`slip ${s.name}: pieces, feet and amount match`, () =
 
 test("cutText prints length x pieces", () => {
   assert.equal(cutText({ length:8.25, pieces:10 }), "8.25x10");
+});
+
+test("cut amounts always add up to the line amount", () => {
+  assert.deepEqual(cutAmounts({ cuts:cuts([[10,15],[5,2]]), unitPrice:10, amount:1600 }), [1500, 100]);
+  const l = { cuts:cuts([[1.25,1],[1.25,1],[1.25,1]]), unitPrice:3.33, amount:12.49 };
+  assert.equal(Math.round(cutAmounts(l).reduce((a, b) => a + b, 0) * 100), 1249);
 });

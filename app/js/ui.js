@@ -1,4 +1,6 @@
 // Small shared UI helpers used across screens.
+import { tr } from "./lang.js";
+
 export const $  = (sel, root=document) => root.querySelector(sel);
 export const $$ = (sel, root=document) => [...root.querySelectorAll(sel)];
 
@@ -23,5 +25,5 @@ export function toast(msg){
 }
 
 export function confirmAction(message){
-  return window.confirm(message);
+  return window.confirm(tr(message));
 }

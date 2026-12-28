@@ -18,6 +18,14 @@ export function cutTotals(cuts){
   };
 }
 
+// Amount per cut; the last one absorbs paise rounding so the rows always add up to the line.
+export function cutAmounts(l){
+  const out = l.cuts.map(c => lineAmount(cutFeet(c), l.unitPrice));
+  const rest = out.slice(0, -1).reduce((s, a) => s + a, 0);
+  out[out.length - 1] = round2(l.amount - rest);
+  return out;
+}
+
 // discount: { mode:"amount"|"percent", value:number }
 export function computeTotals(lines, discount){
   const subtotal = round2((lines || []).reduce((s, l) =>

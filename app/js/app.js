@@ -1,4 +1,6 @@
 // app.js — shell: tab routing, install prompt, service worker registration.
+import { initLang } from "./lang.js";
+
 const ROUTES = {
   products:  { file: "./products.js",  fn: "render" },
   estimate:  { file: "./docs.js",      fn: "renderEstimate" },
@@ -73,6 +75,7 @@ function initSW(){
 
 window.addEventListener("hashchange", route);
 document.addEventListener("DOMContentLoaded", ()=>{
+  initLang();
   initInstall();
   initSW();
   route();

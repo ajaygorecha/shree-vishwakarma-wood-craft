@@ -11,7 +11,7 @@ function itemHTML(d){
   return `<div class="doc-item" data-id="${esc(d.id)}">
     <div class="doc-meta open-doc" role="button" tabindex="0">
       <div class="doc-num">${esc(d.number)} ${badge}</div>
-      <div class="doc-sub">${cust} · ${date}</div>
+      <div class="doc-sub" data-no-lang>${cust} · ${date}</div>
     </div>
     <span class="doc-total">${money(d.total)}</span>
     <button class="btn-icon btn-ghost share-doc" aria-label="Share"><i class="ri-share-forward-line"></i></button>
