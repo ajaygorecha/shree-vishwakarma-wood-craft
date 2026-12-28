@@ -1,5 +1,5 @@
 // Service worker: cache-first app shell with runtime caching + offline nav fallback.
-const CACHE = "wcbilling-v17";
+const CACHE = "wcbilling-v18";
 const ASSETS = [
   "/app", "/app/css/app.css", "/app/manifest.webmanifest",
   "/app/js/app.js", "/app/js/ui.js", "/app/js/lang.js", "/app/js/store.js", "/app/js/totals.js",
@@ -8,7 +8,7 @@ const ASSETS = [
   "/app/vendor/jspdf.umd.min.js", "/app/vendor/jspdf.plugin.autotable.min.js",
   "/app/vendor/fonts/HindVadodara-Regular.ttf", "/app/vendor/fonts/HindVadodara-SemiBold.ttf",
   "/app/icons/icon-maskable.svg",
-  "/favicon.svg", "/assets/brand/logo.webp", "/assets/brand/logo.png",
+  "/favicon.svg", "/assets/brand/logo.webp", "/assets/brand/logo-round.png",
 ];
 
 self.addEventListener("install", e=>{

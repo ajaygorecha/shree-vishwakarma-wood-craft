@@ -33,7 +33,7 @@ function registerFonts(doc, fd){
 }
 
 let logoCache = null;
-// Downscale + flatten onto white → small JPEG (keeps PDFs light and the logo visible on a light band).
+// Downscale + flatten onto the top band's colour → small JPEG (keeps PDFs light).
 async function getLogo(){
   if(logoCache !== null) return logoCache;
   try{
@@ -41,13 +41,13 @@ async function getLogo(){
       const i = new Image();
       i.onload = () => res(i);
       i.onerror = rej;
-      i.src = "/assets/brand/logo.png";
+      i.src = "/assets/brand/logo-round.png";
     });
     const w = 340, h = Math.round(w * img.naturalHeight / img.naturalWidth);
     const c = document.createElement("canvas");
     c.width = w; c.height = h;
     const ctx = c.getContext("2d");
-    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#faf8f5"; ctx.fillRect(0, 0, w, h);
     ctx.drawImage(img, 0, 0, w, h);
     logoCache = { dataUrl: c.toDataURL("image/jpeg", 0.9), w, h };
   }catch{ logoCache = { dataUrl: "", w: 0, h: 0 }; }
@@ -66,13 +66,12 @@ function drawTopBand(doc, logo, meta){
   const W = doc.internal.pageSize.getWidth();
   doc.setFillColor(250, 248, 245); doc.rect(0, 0, W, 24, "F");
   if(logo && logo.dataUrl){
-    const h = 12, w = h * (logo.w / logo.h);
-    try{ doc.addImage(logo.dataUrl, "JPEG", 12, 6, w, h); }catch{}
+    try{ doc.addImage(logo.dataUrl, "JPEG", 12, 1.75, 20.5, 20.5); }catch{}
   }
   doc.setTextColor(...NAVY); doc.setFont("Hind","bold");
-  if(meta.brandText){ doc.setFontSize(17); doc.text(meta.brandText, 12, 15.5); }
+  doc.setFontSize(17); doc.text(meta.brand, logo?.dataUrl ? 36 : 12, 14.5);
   doc.setFontSize(19);
-  doc.text(meta.title, W - 12, 15.5, { align:"right" });
+  doc.text(meta.title, W - 12, 14.5, { align:"right" });
   doc.setDrawColor(...GOLD); doc.setLineWidth(0.8); doc.line(0, 24, W, 24);
 }
 function drawFooter(doc){
@@ -83,11 +82,9 @@ function drawFooter(doc){
   doc.text(String(doc.internal.getCurrentPageInfo().pageNumber), W - 12, H - 8.5, { align:"right" });
 }
 
-function businessBlock(doc, settings, y, showName = true){
-  if(showName){
-    doc.setTextColor(...INK); doc.setFont("Hind","bold"); doc.setFontSize(13.5);
-    doc.text(settings.businessName, 12, y);
-  }else y -= 5; // name is already in the top band
+// Address + phone; the business name is already in the top band.
+function businessBlock(doc, settings, y){
+  y -= 5;
   doc.setFont("Hind","normal"); doc.setFontSize(10); doc.setTextColor(90,90,90);
   const addr = doc.splitTextToSize(settings.address, 110);
   doc.text(addr, 12, y + 6);
@@ -103,15 +100,14 @@ async function buildDocPDF(d, settings, isInvoice){
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ unit:"mm", format:"a4" });
   registerFonts(doc, await loadFonts());
-  // Invoices show the business name in bold text instead of the logo.
-  const logo = isInvoice ? null : await getLogo();
-  const meta = { title: isInvoice ? "INVOICE" : "ESTIMATE", brandText: isInvoice ? settings.businessName : "" };
+  const logo = await getLogo();
+  const meta = { title: isInvoice ? "INVOICE" : "ESTIMATE", brand: settings.businessName };
   const W = doc.internal.pageSize.getWidth();
 
   drawTopBand(doc, logo, meta);
   drawFooter(doc);
 
-  const afterBiz = businessBlock(doc, settings, 32, !isInvoice);
+  const afterBiz = businessBlock(doc, settings, 32);
 
   doc.setTextColor(...INK); doc.setFont("Hind","bold"); doc.setFontSize(11);
   doc.text(`${isInvoice ? "Invoice" : "Estimate"} No: ${d.number}`, W - 12, 33, { align:"right" });
@@ -208,7 +204,7 @@ export async function priceListPDF(products, settings){
   const doc = new jsPDF({ unit:"mm", format:"a4" });
   registerFonts(doc, await loadFonts());
   const logo = await getLogo();
-  const meta = { title: "PRICE LIST" };
+  const meta = { title: "PRICE LIST", brand: settings.businessName };
   const W = doc.internal.pageSize.getWidth();
 
   drawTopBand(doc, logo, meta);
